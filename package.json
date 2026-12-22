@@ -6,7 +6,8 @@
   "scripts": {
     "build": "tsc --noEmit",
     "test": "vitest run",
-    "scan": "tsx src/cli/scan.ts"
+    "scan": "tsx src/cli/scan.ts",
+    "night": "tsx src/cli/night.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
