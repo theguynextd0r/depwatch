@@ -1,0 +1,6 @@
+{"tool":"fixer_plan","op":"start","repo":"test/fixtures/lab-api","findingsCount":2,"timestamp":"2026-12-22T09:50:24.850Z"}
+{"tool":"fixer_plan","op":"complete","repo":"test/fixtures/lab-api","fixableCount":1,"needsHumanCount":1,"timestamp":"2026-12-22T09:50:24.851Z"}
+{"tool":"fixer_plan","op":"start","repo":"test/fixtures/lab-api","findingsCount":2,"timestamp":"2026-12-22T09:52:13.731Z"}
+{"tool":"fixer_plan","op":"complete","repo":"test/fixtures/lab-api","fixableCount":1,"needsHumanCount":1,"timestamp":"2026-12-22T09:52:13.731Z"}
+{"tool":"fixer_plan","op":"start","repo":"test/fixtures/lab-api","findingsCount":2,"timestamp":"2026-12-22T09:53:03.109Z"}
+{"tool":"fixer_plan","op":"complete","repo":"test/fixtures/lab-api","fixableCount":1,"needsHumanCount":1,"timestamp":"2026-12-22T09:53:03.109Z"}
