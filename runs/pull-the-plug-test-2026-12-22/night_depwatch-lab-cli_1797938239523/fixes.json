@@ -1,0 +1,19 @@
+{
+  "axios": {
+    "status": "needs_human",
+    "branch": "depwatch/fix-axios-0.33.0",
+    "reason": "a human closed the earlier PR; not reopening"
+  },
+  "node-fetch": {
+    "status": "done",
+    "branch": "depwatch/fix-node-fetch-2.6.7",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-cli/pull/3",
+    "reason": "gate pending"
+  },
+  "semver": {
+    "status": "done",
+    "branch": "depwatch/fix-semver-5.7.3",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-cli/pull/4",
+    "reason": "gate pending"
+  }
+}

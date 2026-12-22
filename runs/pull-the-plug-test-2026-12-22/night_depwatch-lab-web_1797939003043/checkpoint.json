@@ -1,0 +1,420 @@
+{
+  "workflowRunId": "workflow_run_9ad87afa-1d83-4b65-875b-ca2a249c0456",
+  "checkpoint": {
+    "id": "workflow_checkpoint_35a36e96-6fe4-498b-94d6-2c7b76a29b64",
+    "phase": "after_superstep",
+    "superstep": 2,
+    "createdAt": "2026-12-22T11:30:12.972Z",
+    "completedNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-scan",
+      "scout-scan-fixer-plan",
+      "fixer-plan-fixer-apply"
+    ],
+    "nextNodeIds": [
+      "fixer_apply"
+    ],
+    "state": {
+      "input": {
+        "repo": "depwatch-lab-web",
+        "owner": "theguynextd0r",
+        "now": "2026-12-22T11:30:03.084Z"
+      },
+      "nodes": {
+        "input": {
+          "repo": "depwatch-lab-web",
+          "owner": "theguynextd0r",
+          "now": "2026-12-22T11:30:03.084Z"
+        },
+        "scout_scan": {
+          "id": "tool_call_175bea57-f40e-49df-8868-7c33d3b46acc",
+          "name": "scout_scan",
+          "ok": true,
+          "content": {
+            "repo": "depwatch-lab-web",
+            "findings": [
+              {
+                "id": "GHSA-ghr5-ch3p-vcr6",
+                "aliases": [
+                  "CVE-2024-33883"
+                ],
+                "summary": "ejs lacks certain pollution protection",
+                "severity": "MODERATE",
+                "fixedVersion": "3.1.10",
+                "packageName": "ejs",
+                "packageVersion": "3.1.6",
+                "direct": true,
+                "score": 130,
+                "reason": "ejs@3.1.6 (GHSA-ghr5-ch3p-vcr6): Moderate severity, direct dependency, imported in source, fix available (3.1.10)."
+              },
+              {
+                "id": "GHSA-r4q5-vmmm-2653",
+                "aliases": [
+                  "CVE-2026-40895"
+                ],
+                "summary": "follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets",
+                "severity": "MODERATE",
+                "fixedVersion": "1.16.0",
+                "packageName": "follow-redirects",
+                "packageVersion": "1.14.0",
+                "direct": true,
+                "score": 130,
+                "reason": "follow-redirects@1.14.0 (GHSA-r4q5-vmmm-2653): Moderate severity, direct dependency, imported in source, fix available (1.16.0)."
+              },
+              {
+                "id": "GHSA-37g9-w4hg-h9qr",
+                "aliases": [
+                  "CVE-2026-140009"
+                ],
+                "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+                "severity": "HIGH",
+                "fixedVersion": "7.5.14",
+                "packageName": "ws",
+                "packageVersion": "7.4.0",
+                "direct": true,
+                "score": 155,
+                "reason": "ws@7.4.0 (GHSA-37g9-w4hg-h9qr): High severity, direct dependency, imported in source, fix available (7.5.14)."
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 9856
+          }
+        },
+        "fixer_plan": {
+          "id": "tool_call_a4ccb643-d8a2-4ead-a1b9-257257bc248f",
+          "name": "fixer_plan",
+          "ok": true,
+          "content": {
+            "fixable": [
+              {
+                "packageName": "ejs",
+                "packageVersion": "3.1.6",
+                "fixedVersion": "3.1.10",
+                "reason": "ejs@3.1.6 (GHSA-ghr5-ch3p-vcr6): Moderate severity, direct dependency, imported in source, fix available (3.1.10).",
+                "direct": true,
+                "imported": false
+              },
+              {
+                "packageName": "follow-redirects",
+                "packageVersion": "1.14.0",
+                "fixedVersion": "1.16.0",
+                "reason": "follow-redirects@1.14.0 (GHSA-r4q5-vmmm-2653): Moderate severity, direct dependency, imported in source, fix available (1.16.0).",
+                "direct": true,
+                "imported": false
+              },
+              {
+                "packageName": "ws",
+                "packageVersion": "7.4.0",
+                "fixedVersion": "7.5.14",
+                "reason": "ws@7.4.0 (GHSA-37g9-w4hg-h9qr): High severity, direct dependency, imported in source, fix available (7.5.14).",
+                "direct": true,
+                "imported": false
+              }
+            ],
+            "needsHuman": [],
+            "fixableCount": 3,
+            "needsHumanCount": 0
+          },
+          "metadata": {
+            "durationMs": 2
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T11:30:03.091Z",
+          "endedAt": "2026-12-22T11:30:03.094Z",
+          "input": {
+            "repo": "depwatch-lab-web",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T11:30:03.084Z"
+          },
+          "output": {
+            "repo": "depwatch-lab-web",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T11:30:03.084Z"
+          }
+        },
+        {
+          "nodeId": "scout_scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T11:30:03.097Z",
+          "endedAt": "2026-12-22T11:30:12.956Z",
+          "input": {
+            "repo": "depwatch-lab-web",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T11:30:03.084Z"
+          },
+          "output": {
+            "id": "tool_call_175bea57-f40e-49df-8868-7c33d3b46acc",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-web",
+              "findings": [
+                {
+                  "id": "GHSA-ghr5-ch3p-vcr6",
+                  "aliases": [
+                    "CVE-2024-33883"
+                  ],
+                  "summary": "ejs lacks certain pollution protection",
+                  "severity": "MODERATE",
+                  "fixedVersion": "3.1.10",
+                  "packageName": "ejs",
+                  "packageVersion": "3.1.6",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "ejs@3.1.6 (GHSA-ghr5-ch3p-vcr6): Moderate severity, direct dependency, imported in source, fix available (3.1.10)."
+                },
+                {
+                  "id": "GHSA-r4q5-vmmm-2653",
+                  "aliases": [
+                    "CVE-2026-40895"
+                  ],
+                  "summary": "follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets",
+                  "severity": "MODERATE",
+                  "fixedVersion": "1.16.0",
+                  "packageName": "follow-redirects",
+                  "packageVersion": "1.14.0",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "follow-redirects@1.14.0 (GHSA-r4q5-vmmm-2653): Moderate severity, direct dependency, imported in source, fix available (1.16.0)."
+                },
+                {
+                  "id": "GHSA-37g9-w4hg-h9qr",
+                  "aliases": [
+                    "CVE-2026-140009"
+                  ],
+                  "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+                  "severity": "HIGH",
+                  "fixedVersion": "7.5.14",
+                  "packageName": "ws",
+                  "packageVersion": "7.4.0",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "ws@7.4.0 (GHSA-37g9-w4hg-h9qr): High severity, direct dependency, imported in source, fix available (7.5.14)."
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 9856
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_175bea57-f40e-49df-8868-7c33d3b46acc",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-web",
+              "findings": [
+                {
+                  "id": "GHSA-ghr5-ch3p-vcr6",
+                  "aliases": [
+                    "CVE-2024-33883"
+                  ],
+                  "summary": "ejs lacks certain pollution protection",
+                  "severity": "MODERATE",
+                  "fixedVersion": "3.1.10",
+                  "packageName": "ejs",
+                  "packageVersion": "3.1.6",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "ejs@3.1.6 (GHSA-ghr5-ch3p-vcr6): Moderate severity, direct dependency, imported in source, fix available (3.1.10)."
+                },
+                {
+                  "id": "GHSA-r4q5-vmmm-2653",
+                  "aliases": [
+                    "CVE-2026-40895"
+                  ],
+                  "summary": "follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets",
+                  "severity": "MODERATE",
+                  "fixedVersion": "1.16.0",
+                  "packageName": "follow-redirects",
+                  "packageVersion": "1.14.0",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "follow-redirects@1.14.0 (GHSA-r4q5-vmmm-2653): Moderate severity, direct dependency, imported in source, fix available (1.16.0)."
+                },
+                {
+                  "id": "GHSA-37g9-w4hg-h9qr",
+                  "aliases": [
+                    "CVE-2026-140009"
+                  ],
+                  "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+                  "severity": "HIGH",
+                  "fixedVersion": "7.5.14",
+                  "packageName": "ws",
+                  "packageVersion": "7.4.0",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "ws@7.4.0 (GHSA-37g9-w4hg-h9qr): High severity, direct dependency, imported in source, fix available (7.5.14)."
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 9856
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T11:30:12.958Z",
+          "endedAt": "2026-12-22T11:30:12.964Z",
+          "input": {
+            "id": "tool_call_175bea57-f40e-49df-8868-7c33d3b46acc",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-web",
+              "findings": [
+                {
+                  "id": "GHSA-ghr5-ch3p-vcr6",
+                  "aliases": [
+                    "CVE-2024-33883"
+                  ],
+                  "summary": "ejs lacks certain pollution protection",
+                  "severity": "MODERATE",
+                  "fixedVersion": "3.1.10",
+                  "packageName": "ejs",
+                  "packageVersion": "3.1.6",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "ejs@3.1.6 (GHSA-ghr5-ch3p-vcr6): Moderate severity, direct dependency, imported in source, fix available (3.1.10)."
+                },
+                {
+                  "id": "GHSA-r4q5-vmmm-2653",
+                  "aliases": [
+                    "CVE-2026-40895"
+                  ],
+                  "summary": "follow-redirects leaks Custom Authentication Headers to Cross-Domain Redirect Targets",
+                  "severity": "MODERATE",
+                  "fixedVersion": "1.16.0",
+                  "packageName": "follow-redirects",
+                  "packageVersion": "1.14.0",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "follow-redirects@1.14.0 (GHSA-r4q5-vmmm-2653): Moderate severity, direct dependency, imported in source, fix available (1.16.0)."
+                },
+                {
+                  "id": "GHSA-37g9-w4hg-h9qr",
+                  "aliases": [
+                    "CVE-2026-140009"
+                  ],
+                  "summary": "ws: Memory exhaustion DoS via unbounded automatic pong responses",
+                  "severity": "HIGH",
+                  "fixedVersion": "7.5.14",
+                  "packageName": "ws",
+                  "packageVersion": "7.4.0",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "ws@7.4.0 (GHSA-37g9-w4hg-h9qr): High severity, direct dependency, imported in source, fix available (7.5.14)."
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 9856
+            }
+          },
+          "output": {
+            "id": "tool_call_a4ccb643-d8a2-4ead-a1b9-257257bc248f",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [
+                {
+                  "packageName": "ejs",
+                  "packageVersion": "3.1.6",
+                  "fixedVersion": "3.1.10",
+                  "reason": "ejs@3.1.6 (GHSA-ghr5-ch3p-vcr6): Moderate severity, direct dependency, imported in source, fix available (3.1.10).",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "follow-redirects",
+                  "packageVersion": "1.14.0",
+                  "fixedVersion": "1.16.0",
+                  "reason": "follow-redirects@1.14.0 (GHSA-r4q5-vmmm-2653): Moderate severity, direct dependency, imported in source, fix available (1.16.0).",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "ws",
+                  "packageVersion": "7.4.0",
+                  "fixedVersion": "7.5.14",
+                  "reason": "ws@7.4.0 (GHSA-37g9-w4hg-h9qr): High severity, direct dependency, imported in source, fix available (7.5.14).",
+                  "direct": true,
+                  "imported": false
+                }
+              ],
+              "needsHuman": [],
+              "fixableCount": 3,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_a4ccb643-d8a2-4ead-a1b9-257257bc248f",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [
+                {
+                  "packageName": "ejs",
+                  "packageVersion": "3.1.6",
+                  "fixedVersion": "3.1.10",
+                  "reason": "ejs@3.1.6 (GHSA-ghr5-ch3p-vcr6): Moderate severity, direct dependency, imported in source, fix available (3.1.10).",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "follow-redirects",
+                  "packageVersion": "1.14.0",
+                  "fixedVersion": "1.16.0",
+                  "reason": "follow-redirects@1.14.0 (GHSA-r4q5-vmmm-2653): Moderate severity, direct dependency, imported in source, fix available (1.16.0).",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "ws",
+                  "packageVersion": "7.4.0",
+                  "fixedVersion": "7.5.14",
+                  "reason": "ws@7.4.0 (GHSA-37g9-w4hg-h9qr): High severity, direct dependency, imported in source, fix available (7.5.14).",
+                  "direct": true,
+                  "imported": false
+                }
+              ],
+              "needsHuman": [],
+              "fixableCount": 3,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 2
+            }
+          }
+        }
+      ]
+    },
+    "graphFingerprint": "be21c169e32c409fcac6f4e8a8074afd0a1086c84cd315dae083865f48bac07d"
+  }
+}

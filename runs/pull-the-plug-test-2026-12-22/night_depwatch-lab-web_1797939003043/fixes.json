@@ -1,0 +1,13 @@
+{
+  "ejs": {
+    "status": "done",
+    "branch": "depwatch/fix-ejs-3.1.10",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-web/pull/1",
+    "reason": "gate pending"
+  },
+  "follow-redirects": {
+    "status": "gate_checked",
+    "branch": "depwatch/fix-follow-redirects-1.16.0",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-web/pull/2"
+  }
+}
