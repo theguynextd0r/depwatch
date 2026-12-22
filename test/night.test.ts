@@ -177,6 +177,19 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     expect(plan.needsHuman[0].reason).toContain("comes in via request");
   });
 
+  it("scout_scan returns total findingsCount for vulnerable packages line", async () => {
+    const toolsRegistry = new ToolRegistry();
+    const tools = createNightTools(testDir);
+    for (const t of tools) toolsRegistry.register(t);
+
+    const scoutScanTool = toolsRegistry.get("scout_scan")!;
+    (globalThis as any)._mockExec = true;
+
+    const res: any = await scoutScanTool.execute({ repo: "depwatch", owner: "theguynextd0r" }, {} as any);
+    expect(typeof res.findingsCount).toBe("number");
+    expect(res.findingsCount).toBeGreaterThanOrEqual(0);
+  });
+
   it("fixer_apply executes fixer flow: PR already exists -> skipped; resume from pushed does not push again; tests fail -> needs_human", async () => {
     fs.rmSync(testDir, { recursive: true, force: true });
     fs.mkdirSync(testDir, { recursive: true });

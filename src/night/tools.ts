@@ -110,8 +110,9 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
       }
 
       const findings: any = Array.from(packageBestFinding.values());
-      appendEffect(runDir, { tool: "scout_scan", op: "complete", repo, findingsCount: findings.length });
-      return { repo, findings } as any;
+      const findingsCount = ranked.length;
+      appendEffect(runDir, { tool: "scout_scan", op: "complete", repo, findingsCount });
+      return { repo, findings, findingsCount } as any;
     }
   });
 

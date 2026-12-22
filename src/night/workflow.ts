@@ -29,7 +29,7 @@ export function createNightWorkflow(model: any) {
         tools: []
       }, {
         input:
-          "Vulnerable packages: {{nodes.fixer_plan.content.findings?.length || (nodes.fixer_plan.content.fixableCount + nodes.fixer_plan.content.needsHumanCount)}}\n" +
+          "Vulnerable packages: {{nodes.scout_scan.content.findingsCount || nodes.scout_scan.content.findings?.length || 0}}\n" +
           "Draft PRs open (tested + SonarQube-checked): {{nodes.fixer_apply.content.openPrCount}}\n" +
           "Need a human: {{nodes.fixer_apply.content.totalNeedsHuman}}\n" +
           "Run time: {{input.now}}"
