@@ -1,8 +1,0 @@
-{
-  "test-pkg": {
-    "status": "done",
-    "branch": "depwatch/fix-test-pkg-1.0.1",
-    "prUrl": "https://github.com/theguynextd0r/depwatch/pull/123",
-    "reason": "gate passed"
-  }
-}
