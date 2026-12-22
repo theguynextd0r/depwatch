@@ -152,7 +152,7 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     fs.mkdirSync(testDir, { recursive: true });
 
     const toolsRegistry = new ToolRegistry();
-    const tools = createNightTools("test_apply_flow");
+    const tools = createNightTools(testDir);
     for (const t of tools) toolsRegistry.register(t);
 
     const fixerApplyTool = toolsRegistry.get("fixer_apply")!;
@@ -167,7 +167,7 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     expect(res.results.length).toBe(1);
     expect(res.results[0].status).toBe("done");
 
-    const fixesJsonPath = path.resolve(process.cwd(), "runs/test_apply_flow/fixes.json");
+    const fixesJsonPath = path.resolve(testDir, "fixes.json");
     expect(fs.existsSync(fixesJsonPath)).toBe(true);
     const journal = JSON.parse(fs.readFileSync(fixesJsonPath, "utf8"));
     expect(journal["test-pkg"].status).toBe("done");

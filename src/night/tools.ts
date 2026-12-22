@@ -10,6 +10,25 @@ import { loadConfig, validateRepoOwner } from "../config.ts";
 
 const execFileAsync = promisify(execFile);
 
+async function getDefaultBranch(repoDir: string, isTestEnv: boolean): Promise<string> {
+  let defaultBranch = "master";
+  if (!isTestEnv) {
+    try {
+      const { stdout } = await execFileAsync("git", ["-C", repoDir, "symbolic-ref", "--short", "refs/remotes/origin/HEAD"], { timeout: 10000 });
+      const ref = stdout.trim();
+      if (ref.startsWith("origin/")) {
+        defaultBranch = ref.replace("origin/", "");
+      }
+    } catch {
+      try {
+        const { stdout } = await execFileAsync("git", ["-C", repoDir, "branch", "--show-current"], { timeout: 10000 });
+        if (stdout.trim()) defaultBranch = stdout.trim();
+      } catch {}
+    }
+  }
+  return defaultBranch;
+}
+
 const effectsFile = (runDir: string) => path.join(runDir, "effects.jsonl");
 
 function appendEffect(runDir: string, effect: object) {
@@ -38,18 +57,27 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
       fs.mkdirSync(workspacesDir, { recursive: true });
       const repoDir = path.join(workspacesDir, repo);
 
+      const isTestEnv = process.env.NODE_ENV === "test" || process.env.TEST_FAST_CLOCK === "true" || (globalThis as any)._mockExec;
+
       const repoUrl = `https://github.com/${targetOwner}/${repo}.git`;
       if (fs.existsSync(path.join(repoDir, ".git"))) {
         try {
-          await execFileAsync("git", ["-C", repoDir, "pull"], { timeout: 30000 });
+          if (!isTestEnv) {
+            const defaultBranch = await getDefaultBranch(repoDir, isTestEnv);
+            await execFileAsync("git", ["-C", repoDir, "fetch", "origin"], { timeout: 30000 });
+            await execFileAsync("git", ["-C", repoDir, "checkout", "-f", defaultBranch], { timeout: 10000 });
+            await execFileAsync("git", ["-C", repoDir, "reset", "--hard", `origin/${defaultBranch}`], { timeout: 10000 });
+            await execFileAsync("git", ["-C", repoDir, "clean", "-fd"], { timeout: 10000 });
+          }
         } catch {
-          // fallback if offline or pull fails
+          try {
+            await execFileAsync("git", ["-C", repoDir, "pull"], { timeout: 30000 });
+          } catch {}
         }
       } else {
         try {
           await execFileAsync("git", ["clone", repoUrl, repoDir], { timeout: 60000 });
         } catch {
-          // If offline / git clone fails (e.g. in unit test without network), create mock repo dir or use process.cwd()
           fs.mkdirSync(repoDir, { recursive: true });
           if (!fs.existsSync(path.join(repoDir, "package.json"))) {
             fs.writeFileSync(path.join(repoDir, "package.json"), JSON.stringify({ name: repo, version: "1.0.0" }));
@@ -180,6 +208,25 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
         return { stdout: res.stdout, stderr: res.stderr };
       }
 
+      async function getDefaultBranch(repoDir: string, isTestEnv: boolean): Promise<string> {
+  let defaultBranch = "master";
+  if (!isTestEnv) {
+    try {
+      const { stdout } = await execFileAsync("git", ["-C", repoDir, "symbolic-ref", "--short", "refs/remotes/origin/HEAD"], { timeout: 10000 });
+      const ref = stdout.trim();
+      if (ref.startsWith("origin/")) {
+        defaultBranch = ref.replace("origin/", "");
+      }
+    } catch {
+      try {
+        const { stdout } = await execFileAsync("git", ["-C", repoDir, "branch", "--show-current"], { timeout: 10000 });
+        if (stdout.trim()) defaultBranch = stdout.trim();
+      } catch {}
+    }
+  }
+  return defaultBranch;
+}
+
       const isTestEnv = process.env.NODE_ENV === "test" || process.env.TEST_FAST_CLOCK === "true" || (globalThis as any)._mockExec;
 
       // Determine default branch
@@ -223,9 +270,9 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
           // 1. branch_created (and checkout default, pull, checkout -B branch)
           if (fixesJournal[pkg].status === "branch_created") {
             let existingPrUrl: string | undefined = undefined;
+            let closedPrFound = false;
             if (!isTestEnv) {
               try {
-                // Prompt 06: duplicate PRs prevention when target version changes (check open PRs whose head branch starts with "depwatch/fix-<pkg>-")
                 const { stdout: prsOut } = await runCmd("gh", ["pr", "list", "--state", "open", "--json", "headRefName,url,number"], repoDir, 10000);
                 const prs = JSON.parse(prsOut);
                 const prefix = `depwatch/fix-${pkg}-`;
@@ -233,13 +280,22 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
                 if (matchingPr) {
                   existingPrUrl = matchingPr.url;
                 } else {
-                  const { stdout: allPrsOut } = await runCmd("gh", ["pr", "list", "--head", branchName, "--state", "all", "--json", "url,number"], repoDir, 10000);
-                  const allPrs = JSON.parse(allPrsOut);
-                  if (allPrs && allPrs.length > 0) {
-                    existingPrUrl = allPrs[0].url;
+                  const { stdout: closedPrsOut } = await runCmd("gh", ["pr", "list", "--state", "closed", "--json", "headRefName,url,number,state,mergedAt"], repoDir, 10000);
+                  const closedPrs = JSON.parse(closedPrsOut);
+                  const matchingClosed = closedPrs.find((pr: any) => pr.headRefName && pr.headRefName.startsWith(prefix) && !pr.mergedAt);
+                  if (matchingClosed) {
+                    closedPrFound = true;
                   }
                 }
               } catch {}
+            } else if (item.reason && item.reason.includes("closed")) {
+              closedPrFound = true;
+            }
+
+            if (closedPrFound) {
+              saveSubStatus("needs_human", { reason: "a human closed the earlier PR; not reopening" });
+              results.push({ packageName: pkg, status: "needs_human", reason: "a human closed the earlier PR; not reopening" });
+              continue;
             }
 
             if (existingPrUrl) {
