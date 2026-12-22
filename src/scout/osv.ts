@@ -209,8 +209,8 @@ export async function queryOSV(packages: PackageInfo[]): Promise<VulnerabilityFi
       if (detail.severity) {
         for (const sev of detail.severity) {
           if (sev.type === "CVSS_V3" || sev.type === "CVSS_V2") {
-            const parsedScore = parseFloat(sev.score);
-            if (!isNaN(parsedScore)) {
+            const parsedScore = Number.parseFloat(sev.score);
+            if (!Number.isNaN(parsedScore)) {
               cvssScore = parsedScore;
               if (cvssScore >= 9.0) severity = "CRITICAL";
               else if (cvssScore >= 7.0) severity = "HIGH";
