@@ -5,3 +5,6 @@ workspaces/
 dist/
 test_apply_flow/
 test_lab_api/
+runs/_old/
+runs/night_*/
+runs/test_night_run/
