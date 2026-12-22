@@ -68,4 +68,9 @@ async function main() {
   }
 }
 
-void main();
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
+  void main().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

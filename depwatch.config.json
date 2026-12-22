@@ -1,4 +1,6 @@
 {
   "owner": "theguynextd0r",
-  "repos": []
+  "repos": [
+    { "owner": "theguynextd0r", "name": "depwatch-lab-api" }
+  ]
 }
