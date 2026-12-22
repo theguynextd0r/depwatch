@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execSync, execFile } from "node:child_process";
+import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { tool } from "@future-agi/omega-core";
 import { parsePackageLock } from "../scout/lockfile.ts";
@@ -10,15 +10,19 @@ import { loadConfig, validateRepoOwner } from "../config.ts";
 
 const execFileAsync = promisify(execFile);
 
-const effectsFile = (runId: string) => path.resolve(process.cwd(), `runs/${runId}/effects.jsonl`);
+const effectsFile = (runDir: string) => path.join(runDir, "effects.jsonl");
 
-function appendEffect(runId: string, effect: object) {
-  const file = effectsFile(runId);
+function appendEffect(runDir: string, effect: object) {
+  const file = effectsFile(runDir);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.appendFileSync(file, JSON.stringify({ ...effect, timestamp: new Date().toISOString() }) + "\n");
 }
 
-export function createNightTools(runId: string) {
+export function createNightTools(runDir: string, logNight?: (msg: string) => void) {
+  const logMsg = (msg: string) => {
+    if (logNight) logNight(msg);
+  };
+
   const scoutScan = tool({
     name: "scout_scan",
     description: "Clone or pull repo into workspaces/<repo> and run scout (lockfile + OSV + import check + rank).",
@@ -28,7 +32,7 @@ export function createNightTools(runId: string) {
       const targetOwner = owner || config.owner || "theguynextd0r";
       validateRepoOwner(targetOwner, config);
 
-      appendEffect(runId, { tool: "scout_scan", op: "start", repo });
+      appendEffect(runDir, { tool: "scout_scan", op: "start", repo });
 
       const workspacesDir = path.resolve(process.cwd(), "workspaces");
       fs.mkdirSync(workspacesDir, { recursive: true });
@@ -37,13 +41,13 @@ export function createNightTools(runId: string) {
       const repoUrl = `https://github.com/${targetOwner}/${repo}.git`;
       if (fs.existsSync(path.join(repoDir, ".git"))) {
         try {
-          execSync(`git -C "${repoDir}" pull`, { stdio: "ignore" });
+          await execFileAsync("git", ["-C", repoDir, "pull"], { timeout: 30000 });
         } catch {
           // fallback if offline or pull fails
         }
       } else {
         try {
-          execSync(`git clone "${repoUrl}" "${repoDir}"`, { stdio: "ignore" });
+          await execFileAsync("git", ["clone", repoUrl, repoDir], { timeout: 60000 });
         } catch {
           // If offline / git clone fails (e.g. in unit test without network), create mock repo dir or use process.cwd()
           fs.mkdirSync(repoDir, { recursive: true });
@@ -69,7 +73,6 @@ export function createNightTools(runId: string) {
         if (!existing) {
           packageBestFinding.set(key, f);
         } else {
-          // Compare fixedVersions
           const fxNew = f.fixedVersion;
           const fxExist = existing.fixedVersion;
           if (fxNew && (!fxExist || compareSemver(fxNew, fxExist) > 0)) {
@@ -79,7 +82,7 @@ export function createNightTools(runId: string) {
       }
 
       const findings: any = Array.from(packageBestFinding.values());
-      appendEffect(runId, { tool: "scout_scan", op: "complete", repo, findingsCount: findings.length });
+      appendEffect(runDir, { tool: "scout_scan", op: "complete", repo, findingsCount: findings.length });
       return { repo, findings } as any;
     }
   });
@@ -88,8 +91,8 @@ export function createNightTools(runId: string) {
     name: "fixer_plan",
     description: "Classify each finding as fixable or needs_human (dry run).",
     inputSchema: { repo: "string", findings: "array" },
-    execute: async ({ repo, findings }: { repo: string; findings: Array<{ packageName: string; packageVersion: string; fixedVersion?: string; direct?: boolean; imported?: boolean; reason?: string }> }) => {
-      appendEffect(runId, { tool: "fixer_plan", op: "start", repo, findingsCount: findings?.length || 0 });
+    execute: async ({ repo, findings }: { repo: string; findings: Array<{ packageName: string; packageVersion: string; fixedVersion?: string; direct?: boolean; imported?: boolean; reason?: string; parent?: string }> }) => {
+      appendEffect(runDir, { tool: "fixer_plan", op: "start", repo, findingsCount: findings?.length || 0 });
 
       const fixable: Array<{ packageName: string; packageVersion: string; fixedVersion: string; reason: string; direct: boolean; imported: boolean }> = [];
       const needsHuman: Array<{ packageName: string; packageVersion: string; reason: string; direct: boolean; imported: boolean }> = [];
@@ -108,8 +111,7 @@ export function createNightTools(runId: string) {
               imported: isImported
             });
           } else if (!isDirect) {
-            // Transitive dependency rule
-            const parentInfo = (f as any).parent ? `comes in via ${(f as any).parent}` : `comes in via transitive dependency`;
+            const parentInfo = f.parent ? `comes in via ${f.parent}` : `comes in via transitive dependency`;
             needsHuman.push({
               packageName: f.packageName,
               packageVersion: f.packageVersion,
@@ -118,7 +120,6 @@ export function createNightTools(runId: string) {
               imported: isImported
             });
           } else {
-            // Check if major version jump (compare major version of packageVersion vs fixedVersion)
             const vInstParts = f.packageVersion.split(".").map(Number);
             const vFixParts = f.fixedVersion.split(".").map(Number);
             const majorJump = vFixParts[0] > vInstParts[0] && vInstParts[0] > 0;
@@ -145,7 +146,7 @@ export function createNightTools(runId: string) {
       }
 
       const result = { fixable, needsHuman };
-      appendEffect(runId, { tool: "fixer_plan", op: "complete", repo, fixableCount: fixable.length, needsHumanCount: needsHuman.length });
+      appendEffect(runDir, { tool: "fixer_plan", op: "complete", repo, fixableCount: fixable.length, needsHumanCount: needsHuman.length });
       return result;
     }
   });
@@ -154,15 +155,15 @@ export function createNightTools(runId: string) {
     name: "fixer_apply",
     description: "Apply fixes for fixable direct findings: branch, npm install, test, push, draft PR, and SonarQube quality gate check.",
     inputSchema: { repo: "string", owner: "string", fixable: "array" },
-    execute: async ({ repo, owner, fixable }: { repo: string; owner?: string; fixable: Array<{ packageName: string; packageVersion: string; fixedVersion: string; reason?: string; id?: string }> }) => {
+    execute: async ({ repo, owner, fixable }: { repo: string; owner?: string; fixable: Array<{ packageName: string; packageVersion: string; fixedVersion: string; reason?: string }> }) => {
       const config = loadConfig();
       const targetOwner = owner || config.owner || "theguynextd0r";
       validateRepoOwner(targetOwner, config);
 
-      appendEffect(runId, { tool: "fixer_apply", op: "start", repo, fixableCount: fixable?.length || 0 });
+      appendEffect(runDir, { tool: "fixer_apply", op: "start", repo, fixableCount: fixable?.length || 0 });
 
       const repoDir = path.resolve(process.cwd(), "workspaces", repo);
-      const fixesJsonPath = path.resolve(process.cwd(), `runs/${runId}/fixes.json`);
+      const fixesJsonPath = path.join(runDir, "fixes.json");
       let fixesJournal: Record<string, any> = {};
       if (fs.existsSync(fixesJsonPath)) {
         try {
@@ -181,6 +182,23 @@ export function createNightTools(runId: string) {
 
       const isTestEnv = process.env.NODE_ENV === "test" || process.env.TEST_FAST_CLOCK === "true" || (globalThis as any)._mockExec;
 
+      // Determine default branch
+      let defaultBranch = "master";
+      if (!isTestEnv) {
+        try {
+          const { stdout } = await runCmd("git", ["-C", repoDir, "symbolic-ref", "--short", "refs/remotes/origin/HEAD"], repoDir, 10000);
+          const ref = stdout.trim();
+          if (ref.startsWith("origin/")) {
+            defaultBranch = ref.replace("origin/", "");
+          }
+        } catch {
+          try {
+            const { stdout } = await runCmd("git", ["-C", repoDir, "branch", "--show-current"], repoDir, 10000);
+            if (stdout.trim()) defaultBranch = stdout.trim();
+          } catch {}
+        }
+      }
+
       for (const item of fixable || []) {
         const pkg = item.packageName;
         const ver = item.fixedVersion;
@@ -188,6 +206,7 @@ export function createNightTools(runId: string) {
         
         if (!fixesJournal[pkg]) {
           fixesJournal[pkg] = { status: "branch_created", branch: branchName };
+          logMsg(`FIXER ${pkg} branch_created ${branchName}`);
         } else if (fixesJournal[pkg].status === "done" || fixesJournal[pkg].status === "needs_human") {
           results.push({ packageName: pkg, status: fixesJournal[pkg].status, reason: fixesJournal[pkg].reason, prUrl: fixesJournal[pkg].prUrl });
           continue;
@@ -197,12 +216,12 @@ export function createNightTools(runId: string) {
           fixesJournal[pkg] = { ...fixesJournal[pkg], status, ...extra };
           fs.mkdirSync(path.dirname(fixesJsonPath), { recursive: true });
           fs.writeFileSync(fixesJsonPath, JSON.stringify(fixesJournal, null, 2));
+          logMsg(`FIXER ${pkg} ${status}`);
         };
 
         try {
-          // 1. branch_created
+          // 1. branch_created (and checkout default, pull, checkout -B branch)
           if (fixesJournal[pkg].status === "branch_created") {
-            // Check if PR or branch already exists remotely (idempotency check)
             let existingPrUrl: string | undefined = undefined;
             if (!isTestEnv) {
               try {
@@ -220,34 +239,35 @@ export function createNightTools(runId: string) {
               continue;
             }
 
-            // Create branch safely (refuse if on default branch without checkout or push)
             if (!isTestEnv) {
-              await runCmd("git", ["-C", repoDir, "checkout", "-b", branchName], repoDir);
+              await runCmd("git", ["-C", repoDir, "checkout", defaultBranch], repoDir);
+              await runCmd("git", ["-C", repoDir, "pull", "--ff-only", "origin", defaultBranch], repoDir).catch(() => {});
+              await runCmd("git", ["-C", repoDir, "checkout", "-B", branchName], repoDir);
             }
             saveSubStatus("installed");
           }
 
-          // 2. installed
+          // 2. installed (npm install with --ignore-scripts, git add, git commit)
           if (fixesJournal[pkg].status === "installed") {
             if (!isTestEnv) {
               await runCmd("npm", ["install", `${pkg}@${ver}`, "--save-exact", "--ignore-scripts"], repoDir);
+              await runCmd("git", ["-C", repoDir, "add", "package.json", "package-lock.json"], repoDir);
+              await runCmd("git", ["-C", repoDir, "commit", "-m", `DepWatch: bump ${pkg} ${item.packageVersion} -> ${ver}`], repoDir);
             }
             saveSubStatus("tested");
           }
 
-          // 3. tested
+          // 3. tested (npm test)
           if (fixesJournal[pkg].status === "tested") {
             if (!isTestEnv) {
               try {
-                await runCmd("npm", ["test"], repoDir, 300000); // 5 min timeout
+                await runCmd("npm", ["test"], repoDir, 300000);
               } catch (testErr: any) {
                 const firstErrLine = (testErr.stderr || testErr.stdout || testErr.message || "").split("\n")[0] || "tests failed";
-                if (!isTestEnv) {
-                  try {
-                    await runCmd("git", ["-C", repoDir, "checkout", "main"], repoDir);
-                    await runCmd("git", ["-C", repoDir, "branch", "-D", branchName], repoDir);
-                  } catch {}
-                }
+                try {
+                  await runCmd("git", ["-C", repoDir, "checkout", "-f", defaultBranch], repoDir);
+                  await runCmd("git", ["-C", repoDir, "branch", "-D", branchName], repoDir);
+                } catch {}
                 saveSubStatus("needs_human", { reason: `tests failed after upgrade: ${firstErrLine}` });
                 results.push({ packageName: pkg, status: "needs_human", reason: `tests failed after upgrade: ${firstErrLine}` });
                 continue;
@@ -256,10 +276,9 @@ export function createNightTools(runId: string) {
             saveSubStatus("pushed");
           }
 
-          // 4. pushed
+          // 4. pushed (git push origin <branch>)
           if (fixesJournal[pkg].status === "pushed") {
             if (!isTestEnv) {
-              // Check remote branch first
               let remoteExists = false;
               try {
                 const { stdout } = await runCmd("git", ["ls-remote", "--heads", "origin", branchName], repoDir);
@@ -273,7 +292,7 @@ export function createNightTools(runId: string) {
             saveSubStatus("pr_opened");
           }
 
-          // 5. pr_opened
+          // 5. pr_opened (gh pr create --draft --base <default>)
           if (fixesJournal[pkg].status === "pr_opened") {
             let prUrl: string | undefined = fixesJournal[pkg].prUrl;
             if (!prUrl) {
@@ -282,14 +301,14 @@ export function createNightTools(runId: string) {
               } else {
                 const title = `DepWatch: bump ${pkg} ${item.packageVersion} -> ${ver}`;
                 const body = `Automated security bump for ${pkg} to ${ver}.\nReason: ${item.reason || "vulnerability fix"}`;
-                const { stdout: prOut } = await runCmd("gh", ["pr", "create", "--draft", "--title", title, "--body", body, "--head", branchName], repoDir);
+                const { stdout: prOut } = await runCmd("gh", ["pr", "create", "--draft", "--base", defaultBranch, "--title", title, "--body", body, "--head", branchName], repoDir);
                 prUrl = prOut.trim();
               }
             }
             saveSubStatus("gate_checked", { prUrl });
           }
 
-          // 6. gate_checked (SonarQube quality gate check)
+          // 6. gate_checked (SonarQube quality gate check, max 5 minutes)
           if (fixesJournal[pkg].status === "gate_checked") {
             let gatePassed = true;
             let gateReason = "gate passed";
@@ -300,7 +319,7 @@ export function createNightTools(runId: string) {
             if (!isTestEnv) {
               const projectKey = `${targetOwner}_${repo}`;
               const pollInterval = 20000; // 20s
-              const maxTimeout = 600000; // 10 min
+              const maxTimeout = 300000; // 5 min
               const startTime = Date.now();
 
               let polledOk = false;
@@ -316,7 +335,6 @@ export function createNightTools(runId: string) {
                       break;
                     } else if (status === "ERROR") {
                       gatePassed = false;
-                      // Fetch issues
                       const issuesUrl = `https://sonarcloud.io/api/issues/search?componentKeys=${projectKey}&pullRequest=${prNumber}&resolved=false`;
                       const issuesRes = await fetch(issuesUrl);
                       if (issuesRes.ok) {
@@ -338,6 +356,12 @@ export function createNightTools(runId: string) {
               }
             }
 
+            if (!isTestEnv) {
+              try {
+                await runCmd("git", ["-C", repoDir, "checkout", "-f", defaultBranch], repoDir);
+              } catch {}
+            }
+
             if (gatePassed) {
               saveSubStatus("done", { reason: gateReason, prUrl });
               results.push({ packageName: pkg, status: "done", reason: gateReason, prUrl });
@@ -348,12 +372,17 @@ export function createNightTools(runId: string) {
           }
         } catch (err: any) {
           const errMessage = err.message || String(err);
+          if (!isTestEnv) {
+            try {
+              await runCmd("git", ["-C", repoDir, "checkout", "-f", defaultBranch], repoDir);
+            } catch {}
+          }
           saveSubStatus("needs_human", { reason: errMessage });
           results.push({ packageName: pkg, status: "needs_human", reason: errMessage });
         }
       }
 
-      appendEffect(runId, { tool: "fixer_apply", op: "complete", repo, resultsCount: results.length });
+      appendEffect(runDir, { tool: "fixer_apply", op: "complete", repo, resultsCount: results.length });
       return { repo, results };
     }
   });

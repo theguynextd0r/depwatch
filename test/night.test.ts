@@ -19,7 +19,7 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     const logger = new RunLogger("test_night_run");
     const model = new EchoModelProvider();
     const tools = new ToolRegistry();
-    for (const t of createNightTools("test_night_run")) {
+    for (const t of createNightTools(testDir)) {
       tools.register(t);
     }
     const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry().register(model) });
@@ -55,7 +55,7 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     const logger = new RunLogger("test_night_run");
     const model = new EchoModelProvider();
     const tools = new ToolRegistry();
-    for (const t of createNightTools("test_night_run")) {
+    for (const t of createNightTools(testDir)) {
       tools.register(t);
     }
     const runtime = new OmegaRuntime({ tools, providers: new ProviderRegistry().register(model) });

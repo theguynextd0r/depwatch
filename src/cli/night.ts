@@ -55,7 +55,7 @@ export function formatISOTime(date: Date): string {
 
 function updateFixJournal(runDir: string, findings: any[], fixPlan: any) {
   const fixesPath = path.join(runDir, "fixes.json");
-  let existingFixes: Record<string, string> = {};
+  let existingFixes: Record<string, any> = {};
   if (fs.existsSync(fixesPath)) {
     try {
       existingFixes = JSON.parse(fs.readFileSync(fixesPath, "utf8"));
@@ -69,13 +69,13 @@ function updateFixJournal(runDir: string, findings: any[], fixPlan: any) {
 
   for (const f of findings) {
     const pkg = f.packageName;
-    if (existingFixes[pkg] === "done") continue;
+    if (existingFixes[pkg] && existingFixes[pkg].status) continue;
     if (fixableMap.has(pkg)) {
-      existingFixes[pkg] = "planned"; // or done if executed
+      existingFixes[pkg] = { status: "planned" };
     } else if (needsHumanMap.has(pkg)) {
-      existingFixes[pkg] = "needs_human";
+      existingFixes[pkg] = { status: "needs_human", reason: "needs human attention" };
     } else {
-      existingFixes[pkg] = "planned";
+      existingFixes[pkg] = { status: "planned" };
     }
   }
 
@@ -84,24 +84,41 @@ function updateFixJournal(runDir: string, findings: any[], fixPlan: any) {
   fs.renameSync(tmpPath, fixesPath);
 }
 
-function generateMorningReportCodeTable(fixPlan: any): string {
-  let table = "| Package | Installed | Fixed | Direct/Trans | Imported | Status | Reason |\n";
-  table += "|---|---|---|---|---|---|---|\n";
+function generateMorningReportCodeTable(fixPlan: any, fixerResults: any[] = []): string {
+  let table = "| Package | Installed | Fixed | Direct/Trans | Imported | Status | Reason | PR |\n";
+  table += "|---|---|---|---|---|---|---|---|\n";
   
   const fixable = fixPlan.fixable || [];
   const needsHuman = fixPlan.needsHuman || [];
 
+  const resultsMap = new Map();
+  for (const r of fixerResults) {
+    resultsMap.set(r.packageName, r);
+  }
+
   for (const f of fixable) {
-    table += `| ${f.packageName} | ${f.packageVersion} | ${f.fixedVersion} | ${f.direct ? "direct" : "transitive"} | ${f.imported ? "yes" : "no"} | fixable | ${f.reason} |\n`;
+    const res = resultsMap.get(f.packageName);
+    const status = res?.status || "fixable";
+    const reason = res?.reason || f.reason;
+    const pr = res?.prUrl ? `[PR](${res.prUrl})` : "-";
+    table += `| ${f.packageName} | ${f.packageVersion} | ${f.fixedVersion} | ${f.direct ? "direct" : "transitive"} | ${f.imported ? "yes" : "no"} | ${status} | ${reason} | ${pr} |\n`;
   }
   for (const f of needsHuman) {
-    table += `| ${f.packageName} | ${f.packageVersion} | none | ${f.direct ? "direct" : "transitive"} | ${f.imported ? "yes" : "no"} | needs_human | ${f.reason} |\n`;
+    const res = resultsMap.get(f.packageName);
+    const status = res?.status || "needs_human";
+    const reason = res?.reason || f.reason;
+    table += `| ${f.packageName} | ${f.packageVersion} | none | ${f.direct ? "direct" : "transitive"} | ${f.imported ? "yes" : "no"} | ${status} | ${reason} | - |\n`;
   }
   return table;
 }
 
 export async function sleepMs(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function stepContent(result: any, nodeId: string): any {
+  const step = result.steps?.findLast((s: any) => s.nodeId === nodeId);
+  return step?.output?.content;
 }
 
 async function main() {
@@ -160,8 +177,29 @@ async function main() {
       const repoObj = typeof repoItem === "string" ? { owner: config.owner, name: repoItem } : repoItem;
       const owner = repoObj.owner || config.owner;
       const repoName = repoObj.name;
-      const runId = `night_${repoName}_${Date.now()}`;
-      const runDir = path.join(nightDir, runId);
+
+      // RESUME BUG fix: check existing run folder for this repo in nightDir with checkpoint.json and no "done" file
+      let runId: string | undefined = undefined;
+      let runDir: string | undefined = undefined;
+
+      const entries = fs.existsSync(nightDir) ? fs.readdirSync(nightDir, { withFileTypes: true }) : [];
+      for (const entry of entries) {
+        if (entry.isDirectory() && entry.name.startsWith(`night_${repoName}_`)) {
+          const candidateDir = path.join(nightDir, entry.name);
+          const cpPath = path.join(candidateDir, "checkpoint.json");
+          const doneFilePath = path.join(candidateDir, "done");
+          if (fs.existsSync(cpPath) && !fs.existsSync(doneFilePath)) {
+            runId = entry.name;
+            runDir = candidateDir;
+            break;
+          }
+        }
+      }
+
+      if (!runId || !runDir) {
+        runId = `night_${repoName}_${Date.now()}`;
+        runDir = path.join(nightDir, runId);
+      }
       fs.mkdirSync(runDir, { recursive: true });
 
       const logger = new RunLogger(runId);
@@ -172,7 +210,7 @@ async function main() {
       const donePath = path.join(runDir, "done");
 
       const tools = new ToolRegistry();
-      for (const t of createNightTools(runId)) tools.register(t);
+      for (const t of createNightTools(runDir, logNight)) tools.register(t);
 
       const providers = new ProviderRegistry();
       providers.register(model);
@@ -181,7 +219,7 @@ async function main() {
       const agentSpec = {
         id: "reporter-agent",
         name: "Morning Report Writer",
-        instructions: "Write a 3-sentence summary at the top. Do not output versions in the summary. The table and all numbers are built by code from the tool results.",
+        instructions: "Write a 3-sentence summary at the top. Do not output versions, tables, or check marks in the summary. The findings table and all numbers are built entirely by code from the tool results.",
         model: model.id,
         tools: []
       };
@@ -200,21 +238,23 @@ async function main() {
         if (fs.existsSync(checkpointPath) && !fs.existsSync(donePath)) {
           const saved = JSON.parse(fs.readFileSync(checkpointPath, "utf8"));
           logger.log("RESUME", `RESUMED from superstep ${saved.checkpoint.superstep}, skipping completed: [${saved.checkpoint.completedNodeIds.join(", ")}]`);
-          logNight(`RESUMED run ${runId} from superstep ${saved.checkpoint.superstep}`);
+          logNight(`RESUMED ${runId} from superstep ${saved.checkpoint.superstep}, skipping completed: [${saved.checkpoint.completedNodeIds.join(", ")}]`);
           workflowResult = await runner.resume(workflow, { input }, { checkpoint: saved.checkpoint });
         } else {
           workflowResult = await runner.run(workflow, { input });
         }
 
-        // Extract findings & fixPlan from workflow result nodes or run execution
-        // We can inspect runner results or tools execution artifacts / node states
-        // In OmegaRuntime, workflowResult usually has nodes or we can read state
-        const findings = workflowResult?.nodes?.scout_scan?.content?.findings || [];
-        const fixPlan = workflowResult?.nodes?.fixer_plan?.content || { fixable: [], needsHuman: [] };
+        const scoutContent = stepContent(workflowResult, "scout_scan") || {};
+        const fixerPlanContent = stepContent(workflowResult, "fixer_plan") || {};
+        const fixerApplyContent = stepContent(workflowResult, "fixer_apply") || {};
+
+        const findings = scoutContent.findings || [];
+        const fixPlan = fixerPlanContent;
+        const fixerResults = fixerApplyContent.results || [];
 
         updateFixJournal(runDir, findings, fixPlan);
 
-        const codeTable = generateMorningReportCodeTable(fixPlan);
+        const codeTable = generateMorningReportCodeTable(fixPlan, fixerResults);
         const llmSummary = String(workflowResult?.output || "Morning scan completed successfully.");
         const fullReport = `${llmSummary}\n\n${codeTable}`;
 
@@ -240,7 +280,6 @@ async function main() {
     logNight(`SLEEP until ${wakeTime.toISOString()}`);
 
     if (process.env.TEST_FAST_CLOCK === "true") {
-      // For tests, do not actually wait long or use fake clock
       break;
     }
 
