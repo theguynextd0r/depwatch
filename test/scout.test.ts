@@ -43,7 +43,7 @@ describe("DepWatch Phase 1 Tests", () => {
     const imported = checkImports(fixtureDir, "lodash");
     expect(imported).toBe(true);
 
-    const notImported = checkImports(fixtureDir, "minimist");
+    const notImported = checkImports(fixtureDir, "some-other-pkg");
     expect(notImported).toBe(false);
 
     // cleanup

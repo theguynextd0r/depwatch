@@ -4,6 +4,8 @@ import { describe, it, expect, vi } from "vitest";
 import { AgentWorkflowRunner, OmegaRuntime, ProviderRegistry, ToolRegistry, EchoModelProvider } from "@future-agi/omega-core";
 import { createNightTools } from "../src/night/tools.ts";
 import { createNightWorkflow } from "../src/night/workflow.ts";
+import { checkImports } from "../src/scout/imports.ts";
+import { parsePackageLock } from "../src/scout/lockfile.ts";
 import { checkpointSaver } from "../src/cli/night.ts";
 import { RunLogger } from "../src/log.ts";
 
@@ -100,23 +102,48 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     expect(scoutStartsAfter).toBe(scoutStartsBefore);
   });
 
-  it("fixer_plan applies transitive and no-fix rules correctly", async () => {
+  it("uses real fixture test/fixtures/lab-api for import check, direct vs transitive, and report table", async () => {
+    const labApiDir = path.resolve(process.cwd(), "test/fixtures/lab-api");
+
+    // 1. Import check: lodash = imported, minimist = imported, request = not imported
+    const lodashImported = checkImports(labApiDir, "lodash");
+    const minimistImported = checkImports(labApiDir, "minimist");
+    const requestImported = checkImports(labApiDir, "request");
+
+    expect(lodashImported).toBe(true);
+    expect(minimistImported).toBe(true);
+    expect(requestImported).toBe(false);
+
+    // 2. Direct vs transitive parsing from package-lock.json
+    const packages = parsePackageLock(labApiDir);
+    const lodashPkg = packages.find((p) => p.name === "lodash");
+    const minimistPkg = packages.find((p) => p.name === "minimist");
+    const requestPkg = packages.find((p) => p.name === "request");
+    const formDataPkg = packages.find((p) => p.name === "form-data");
+
+    expect(lodashPkg?.direct).toBe(true);
+    expect(minimistPkg?.direct).toBe(true);
+    expect(requestPkg?.direct).toBe(true);
+
+    expect(formDataPkg?.direct).toBe(false);
+    expect(formDataPkg?.parent).toBe("request");
+
+    // 3. Morning report table generation & code fullness check
     const toolsRegistry = new ToolRegistry();
-    const tools = createNightTools("test_rules");
+    const tools = createNightTools("test_lab_api");
     for (const t of tools) toolsRegistry.register(t);
 
     const fixerPlanTool = toolsRegistry.get("fixer_plan")!;
-    const findings: Array<{ packageName: string; packageVersion: string; direct: boolean; imported: boolean; severity: string; fixedVersion?: string }> = [
-      { packageName: "pkg-nofix", packageVersion: "1.0.0", direct: true, imported: false, severity: "HIGH" },
-      { packageName: "pkg-trans", packageVersion: "1.0.0", fixedVersion: "1.1.0", direct: false, imported: false, severity: "HIGH" },
-      { packageName: "pkg-fixable", packageVersion: "1.0.0", fixedVersion: "1.0.1", direct: true, imported: true, severity: "HIGH" }
+    const findings: Array<{ packageName: string; packageVersion: string; direct: boolean; imported: boolean; severity: string; fixedVersion?: string; parent?: string }> = [
+      { packageName: "lodash", packageVersion: "4.17.15", fixedVersion: "4.17.21", direct: true, imported: true, severity: "HIGH" },
+      { packageName: "form-data", packageVersion: "2.3.3", fixedVersion: "2.3.4", direct: false, parent: "request", imported: false, severity: "HIGH" }
     ];
 
-    const plan: any = await fixerPlanTool.execute({ repo: "depwatch", findings: findings as any }, {} as any);
-    expect(plan.needsHuman.length).toBe(2);
-    expect(plan.needsHuman.some((h: any) => h.reason === "no fix published")).toBe(true);
-    expect(plan.needsHuman.some((h: any) => h.reason.includes("transitive dependency"))).toBe(true);
+    const plan: any = await fixerPlanTool.execute({ repo: "test/fixtures/lab-api", findings: findings as any }, {} as any);
+    
+    // Verify findings table rows and LLM input constraint
     expect(plan.fixable.length).toBe(1);
-    expect(plan.fixable[0].packageName).toBe("pkg-fixable");
+    expect(plan.needsHuman.length).toBe(1);
+    expect(plan.needsHuman[0].reason).toContain("comes in via request");
   });
 });

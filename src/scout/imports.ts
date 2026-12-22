@@ -59,7 +59,7 @@ function getSourceFiles(dir: string, visited: Set<string>): string[] {
 
 function isPackageImported(content: string, packageName: string): boolean {
   // Check common require / import patterns
-  // e.g. require('pkg'), require("pkg/sub"), import ... from 'pkg', import('pkg')
+  // e.g. require('pkg'), require("pkg/sub"), require('pkg/sub/path'), import ... from 'pkg', import('pkg')
   const escapedPkg = packageName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   
   const patterns = [

@@ -5,6 +5,7 @@ export interface PackageInfo {
   name: string;
   version: string;
   direct: boolean;
+  parent?: string;
 }
 
 export function parsePackageLock(repoPath: string): PackageInfo[] {
@@ -21,7 +22,6 @@ export function parsePackageLock(repoPath: string): PackageInfo[] {
     throw new Error("Invalid package-lock.json: missing 'packages' map (v2/v3 required).");
   }
 
-  // Also check top-level dependencies for direct determination if needed
   const rootPkg = packagesMap[""] || {};
   const rootDependencies = rootPkg.dependencies || {};
   const rootDevDependencies = rootPkg.devDependencies || {};
@@ -32,13 +32,12 @@ export function parsePackageLock(repoPath: string): PackageInfo[] {
 
   const results: Map<string, PackageInfo> = new Map();
 
+  // First pass: identify direct dependencies and direct package-lock entries
   for (const [key, value] of Object.entries(packagesMap)) {
-    if (key === "") continue; // skip root node itself
-    const pkg = value as { name?: string; version?: string };
+    if (key === "") continue;
+    const pkg = value as { name?: string; version?: string; dependencies?: Record<string, string> };
     if (!pkg.version) continue;
 
-    // key is usually "node_modules/foo" or "node_modules/bar/node_modules/foo"
-    // Extract package name from key or pkg.name
     let name = pkg.name;
     if (!name) {
       const parts = key.split("node_modules/");
@@ -46,15 +45,42 @@ export function parsePackageLock(repoPath: string): PackageInfo[] {
     }
     if (!name) continue;
 
-    const direct = directDeps.has(name) || key === `node_modules/${name}`;
+    // direct = listed in packages[""].dependencies or devDependencies of package-lock.json. Everything else is transitive
+    const direct = directDeps.has(name);
 
-    // If multiple versions exist, keep or deduplicate, or store all. Storing latest/first or unique by name+version.
+    let parent: string | undefined = undefined;
+    if (!direct) {
+      // Find parent: check which package lists this package in its dependencies
+      for (const [otherKey, otherVal] of Object.entries(packagesMap)) {
+        if (otherKey === "") continue;
+        const otherPkg = otherVal as { name?: string; dependencies?: Record<string, string> };
+        if (otherPkg.dependencies && otherPkg.dependencies[name]) {
+          let otherName = otherPkg.name;
+          if (!otherName) {
+            const parts = otherKey.split("node_modules/");
+            otherName = parts[parts.length - 1];
+          }
+          if (otherName) {
+            parent = otherName;
+            break;
+          }
+        }
+      }
+      if (!parent) {
+        const segments = key.split("node_modules/").filter(Boolean);
+        if (segments.length >= 2) {
+          parent = segments[segments.length - 2];
+        }
+      }
+    }
+
     const identifier = `${name}@${pkg.version}`;
     if (!results.has(identifier)) {
       results.set(identifier, {
         name,
         version: pkg.version,
-        direct
+        direct,
+        parent
       });
     }
   }

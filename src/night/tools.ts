@@ -106,10 +106,11 @@ export function createNightTools(runId: string) {
             });
           } else if (!isDirect) {
             // Transitive dependency rule
+            const parentInfo = (f as any).parent ? `comes in via ${(f as any).parent}` : `comes in via transitive dependency`;
             needsHuman.push({
               packageName: f.packageName,
               packageVersion: f.packageVersion,
-              reason: `comes in via transitive dependency; upgrade or replace parent`,
+              reason: `${parentInfo}; upgrade or replace parent`,
               direct: isDirect,
               imported: isImported
             });
