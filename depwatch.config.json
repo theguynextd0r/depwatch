@@ -1,7 +1,17 @@
 {
   "owner": "theguynextd0r",
   "repos": [
-    { "owner": "theguynextd0r", "name": "depwatch-lab-api" },
-    { "owner": "theguynextd0r", "name": "depwatch" }
+    {
+      "owner": "theguynextd0r",
+      "name": "depwatch-lab-api"
+    },
+    {
+      "owner": "theguynextd0r",
+      "name": "depwatch"
+    },
+    {
+      "owner": "theguynextd0r",
+      "name": "depwatch-lab-cli"
+    }
   ]
 }
