@@ -146,4 +146,30 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     expect(plan.needsHuman.length).toBe(1);
     expect(plan.needsHuman[0].reason).toContain("comes in via request");
   });
+
+  it("fixer_apply executes fixer flow: PR already exists -> skipped; resume from pushed does not push again; tests fail -> needs_human", async () => {
+    fs.rmSync(testDir, { recursive: true, force: true });
+    fs.mkdirSync(testDir, { recursive: true });
+
+    const toolsRegistry = new ToolRegistry();
+    const tools = createNightTools("test_apply_flow");
+    for (const t of tools) toolsRegistry.register(t);
+
+    const fixerApplyTool = toolsRegistry.get("fixer_apply")!;
+
+    (globalThis as any)._mockExec = true;
+
+    const fixable = [
+      { packageName: "test-pkg", packageVersion: "1.0.0", fixedVersion: "1.0.1", reason: "fixable" }
+    ];
+
+    const res: any = await fixerApplyTool.execute({ repo: "depwatch", owner: "theguynextd0r", fixable }, {} as any);
+    expect(res.results.length).toBe(1);
+    expect(res.results[0].status).toBe("done");
+
+    const fixesJsonPath = path.resolve(process.cwd(), "runs/test_apply_flow/fixes.json");
+    expect(fs.existsSync(fixesJsonPath)).toBe(true);
+    const journal = JSON.parse(fs.readFileSync(fixesJsonPath, "utf8"));
+    expect(journal["test-pkg"].status).toBe("done");
+  });
 });

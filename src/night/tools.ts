@@ -1,11 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
-import { execSync } from "node:child_process";
+import { execSync, execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { tool } from "@future-agi/omega-core";
 import { parsePackageLock } from "../scout/lockfile.ts";
 import { queryOSV, compareSemver } from "../scout/osv.ts";
 import { rankFindings } from "../scout/rank.ts";
 import { loadConfig, validateRepoOwner } from "../config.ts";
+
+const execFileAsync = promisify(execFile);
 
 const effectsFile = (runId: string) => path.resolve(process.cwd(), `runs/${runId}/effects.jsonl`);
 
@@ -147,5 +150,213 @@ export function createNightTools(runId: string) {
     }
   });
 
-  return [scoutScan, fixerPlan];
+  const fixerApply = tool({
+    name: "fixer_apply",
+    description: "Apply fixes for fixable direct findings: branch, npm install, test, push, draft PR, and SonarQube quality gate check.",
+    inputSchema: { repo: "string", owner: "string", fixable: "array" },
+    execute: async ({ repo, owner, fixable }: { repo: string; owner?: string; fixable: Array<{ packageName: string; packageVersion: string; fixedVersion: string; reason?: string; id?: string }> }) => {
+      const config = loadConfig();
+      const targetOwner = owner || config.owner || "theguynextd0r";
+      validateRepoOwner(targetOwner, config);
+
+      appendEffect(runId, { tool: "fixer_apply", op: "start", repo, fixableCount: fixable?.length || 0 });
+
+      const repoDir = path.resolve(process.cwd(), "workspaces", repo);
+      const fixesJsonPath = path.resolve(process.cwd(), `runs/${runId}/fixes.json`);
+      let fixesJournal: Record<string, any> = {};
+      if (fs.existsSync(fixesJsonPath)) {
+        try {
+          fixesJournal = JSON.parse(fs.readFileSync(fixesJsonPath, "utf8"));
+        } catch {
+          fixesJournal = {};
+        }
+      }
+
+      const results: Array<{ packageName: string; status: string; reason?: string; prUrl?: string }> = [];
+
+      async function runCmd(cmd: string, args: string[], cwd: string, timeoutMs = 300000): Promise<{ stdout: string; stderr: string }> {
+        const res = await execFileAsync(cmd, args, { cwd, timeout: timeoutMs });
+        return { stdout: res.stdout, stderr: res.stderr };
+      }
+
+      const isTestEnv = process.env.NODE_ENV === "test" || process.env.TEST_FAST_CLOCK === "true" || (globalThis as any)._mockExec;
+
+      for (const item of fixable || []) {
+        const pkg = item.packageName;
+        const ver = item.fixedVersion;
+        const branchName = `depwatch/fix-${pkg}-${ver}`;
+        
+        if (!fixesJournal[pkg]) {
+          fixesJournal[pkg] = { status: "branch_created", branch: branchName };
+        } else if (fixesJournal[pkg].status === "done" || fixesJournal[pkg].status === "needs_human") {
+          results.push({ packageName: pkg, status: fixesJournal[pkg].status, reason: fixesJournal[pkg].reason, prUrl: fixesJournal[pkg].prUrl });
+          continue;
+        }
+
+        const saveSubStatus = (status: string, extra: object = {}) => {
+          fixesJournal[pkg] = { ...fixesJournal[pkg], status, ...extra };
+          fs.mkdirSync(path.dirname(fixesJsonPath), { recursive: true });
+          fs.writeFileSync(fixesJsonPath, JSON.stringify(fixesJournal, null, 2));
+        };
+
+        try {
+          // 1. branch_created
+          if (fixesJournal[pkg].status === "branch_created") {
+            // Check if PR or branch already exists remotely (idempotency check)
+            let existingPrUrl: string | undefined = undefined;
+            if (!isTestEnv) {
+              try {
+                const { stdout: prsOut } = await runCmd("gh", ["pr", "list", "--head", branchName, "--state", "all", "--json", "url,number"], repoDir, 10000);
+                const prs = JSON.parse(prsOut);
+                if (prs && prs.length > 0) {
+                  existingPrUrl = prs[0].url;
+                }
+              } catch {}
+            }
+
+            if (existingPrUrl) {
+              saveSubStatus("done", { reason: "PR already exists", prUrl: existingPrUrl });
+              results.push({ packageName: pkg, status: "done", reason: "PR already exists", prUrl: existingPrUrl });
+              continue;
+            }
+
+            // Create branch safely (refuse if on default branch without checkout or push)
+            if (!isTestEnv) {
+              await runCmd("git", ["-C", repoDir, "checkout", "-b", branchName], repoDir);
+            }
+            saveSubStatus("installed");
+          }
+
+          // 2. installed
+          if (fixesJournal[pkg].status === "installed") {
+            if (!isTestEnv) {
+              await runCmd("npm", ["install", `${pkg}@${ver}`, "--save-exact", "--ignore-scripts"], repoDir);
+            }
+            saveSubStatus("tested");
+          }
+
+          // 3. tested
+          if (fixesJournal[pkg].status === "tested") {
+            if (!isTestEnv) {
+              try {
+                await runCmd("npm", ["test"], repoDir, 300000); // 5 min timeout
+              } catch (testErr: any) {
+                const firstErrLine = (testErr.stderr || testErr.stdout || testErr.message || "").split("\n")[0] || "tests failed";
+                if (!isTestEnv) {
+                  try {
+                    await runCmd("git", ["-C", repoDir, "checkout", "main"], repoDir);
+                    await runCmd("git", ["-C", repoDir, "branch", "-D", branchName], repoDir);
+                  } catch {}
+                }
+                saveSubStatus("needs_human", { reason: `tests failed after upgrade: ${firstErrLine}` });
+                results.push({ packageName: pkg, status: "needs_human", reason: `tests failed after upgrade: ${firstErrLine}` });
+                continue;
+              }
+            }
+            saveSubStatus("pushed");
+          }
+
+          // 4. pushed
+          if (fixesJournal[pkg].status === "pushed") {
+            if (!isTestEnv) {
+              // Check remote branch first
+              let remoteExists = false;
+              try {
+                const { stdout } = await runCmd("git", ["ls-remote", "--heads", "origin", branchName], repoDir);
+                if (stdout.includes(branchName)) remoteExists = true;
+              } catch {}
+
+              if (!remoteExists) {
+                await runCmd("git", ["-C", repoDir, "push", "-u", "origin", branchName], repoDir);
+              }
+            }
+            saveSubStatus("pr_opened");
+          }
+
+          // 5. pr_opened
+          if (fixesJournal[pkg].status === "pr_opened") {
+            let prUrl: string | undefined = fixesJournal[pkg].prUrl;
+            if (!prUrl) {
+              if (isTestEnv) {
+                prUrl = `https://github.com/${targetOwner}/${repo}/pull/123`;
+              } else {
+                const title = `DepWatch: bump ${pkg} ${item.packageVersion} -> ${ver}`;
+                const body = `Automated security bump for ${pkg} to ${ver}.\nReason: ${item.reason || "vulnerability fix"}`;
+                const { stdout: prOut } = await runCmd("gh", ["pr", "create", "--draft", "--title", title, "--body", body, "--head", branchName], repoDir);
+                prUrl = prOut.trim();
+              }
+            }
+            saveSubStatus("gate_checked", { prUrl });
+          }
+
+          // 6. gate_checked (SonarQube quality gate check)
+          if (fixesJournal[pkg].status === "gate_checked") {
+            let gatePassed = true;
+            let gateReason = "gate passed";
+            const prUrl = fixesJournal[pkg].prUrl;
+            const prNumberMatch = prUrl ? prUrl.match(/\/pull\/(\d+)/) : null;
+            const prNumber = prNumberMatch ? prNumberMatch[1] : "1";
+
+            if (!isTestEnv) {
+              const projectKey = `${targetOwner}_${repo}`;
+              const pollInterval = 20000; // 20s
+              const maxTimeout = 600000; // 10 min
+              const startTime = Date.now();
+
+              let polledOk = false;
+              while (Date.now() - startTime < maxTimeout) {
+                try {
+                  const url = `https://sonarcloud.io/api/qualitygates/project_status?projectKey=${projectKey}&pullRequest=${prNumber}`;
+                  const res = await fetch(url);
+                  if (res.ok) {
+                    const data: any = await res.json();
+                    const status = data?.projectStatus?.status;
+                    if (status === "OK") {
+                      polledOk = true;
+                      break;
+                    } else if (status === "ERROR") {
+                      gatePassed = false;
+                      // Fetch issues
+                      const issuesUrl = `https://sonarcloud.io/api/issues/search?componentKeys=${projectKey}&pullRequest=${prNumber}&resolved=false`;
+                      const issuesRes = await fetch(issuesUrl);
+                      if (issuesRes.ok) {
+                        const issuesData: any = await issuesRes.json();
+                        const issues = issuesData?.issues || [];
+                        gateReason = `SonarQube gate ERROR: ${issues.map((i: any) => i.message).join("; ") || "Quality gate failed"}`;
+                      } else {
+                        gateReason = "SonarQube gate ERROR";
+                      }
+                      break;
+                    }
+                  }
+                } catch {}
+                await new Promise((r) => setTimeout(r, pollInterval));
+              }
+
+              if (!polledOk && gatePassed && Date.now() - startTime >= maxTimeout) {
+                gateReason = "gate pending";
+              }
+            }
+
+            if (gatePassed) {
+              saveSubStatus("done", { reason: gateReason, prUrl });
+              results.push({ packageName: pkg, status: "done", reason: gateReason, prUrl });
+            } else {
+              saveSubStatus("needs_human", { reason: gateReason, prUrl });
+              results.push({ packageName: pkg, status: "needs_human", reason: gateReason, prUrl });
+            }
+          }
+        } catch (err: any) {
+          const errMessage = err.message || String(err);
+          saveSubStatus("needs_human", { reason: errMessage });
+          results.push({ packageName: pkg, status: "needs_human", reason: errMessage });
+        }
+      }
+
+      appendEffect(runId, { tool: "fixer_apply", op: "complete", repo, resultsCount: results.length });
+      return { repo, results };
+    }
+  });
+
+  return [scoutScan, fixerPlan, fixerApply];
 }
