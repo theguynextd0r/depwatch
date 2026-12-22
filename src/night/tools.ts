@@ -85,19 +85,33 @@ export function createNightTools(runId: string) {
     name: "fixer_plan",
     description: "Classify each finding as fixable or needs_human (dry run).",
     inputSchema: { repo: "string", findings: "array" },
-    execute: async ({ repo, findings }: { repo: string; findings: Array<{ packageName: string; packageVersion: string; fixedVersion?: string }> }) => {
+    execute: async ({ repo, findings }: { repo: string; findings: Array<{ packageName: string; packageVersion: string; fixedVersion?: string; direct?: boolean; imported?: boolean; reason?: string }> }) => {
       appendEffect(runId, { tool: "fixer_plan", op: "start", repo, findingsCount: findings?.length || 0 });
 
-      const fixable: Array<{ packageName: string; packageVersion: string; fixedVersion: string; reason: string }> = [];
-      const needsHuman: Array<{ packageName: string; packageVersion: string; reason: string }> = [];
+      const fixable: Array<{ packageName: string; packageVersion: string; fixedVersion: string; reason: string; direct: boolean; imported: boolean }> = [];
+      const needsHuman: Array<{ packageName: string; packageVersion: string; reason: string; direct: boolean; imported: boolean }> = [];
 
       if (findings && Array.isArray(findings)) {
         for (const f of findings) {
+          const isDirect = f.direct ?? true;
+          const isImported = f.imported ?? false;
+          
           if (!f.fixedVersion) {
             needsHuman.push({
               packageName: f.packageName,
               packageVersion: f.packageVersion,
-              reason: "No fixed version available from OSV advisories."
+              reason: "no fix published",
+              direct: isDirect,
+              imported: isImported
+            });
+          } else if (!isDirect) {
+            // Transitive dependency rule
+            needsHuman.push({
+              packageName: f.packageName,
+              packageVersion: f.packageVersion,
+              reason: `comes in via transitive dependency; upgrade or replace parent`,
+              direct: isDirect,
+              imported: isImported
             });
           } else {
             // Check if major version jump (compare major version of packageVersion vs fixedVersion)
@@ -108,14 +122,18 @@ export function createNightTools(runId: string) {
               needsHuman.push({
                 packageName: f.packageName,
                 packageVersion: f.packageVersion,
-                reason: `Major version jump from ${f.packageVersion} to ${f.fixedVersion} requires manual review.`
+                reason: "Major version jump",
+                direct: isDirect,
+                imported: isImported
               });
             } else {
               fixable.push({
                 packageName: f.packageName,
                 packageVersion: f.packageVersion,
                 fixedVersion: f.fixedVersion,
-                reason: `Patch/minor update available to ${f.fixedVersion}.`
+                reason: f.reason || `Patch/minor update available to ${f.fixedVersion}.`,
+                direct: isDirect,
+                imported: isImported
               });
             }
           }

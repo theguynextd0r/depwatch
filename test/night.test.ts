@@ -7,10 +7,10 @@ import { createNightWorkflow } from "../src/night/workflow.ts";
 import { checkpointSaver } from "../src/cli/night.ts";
 import { RunLogger } from "../src/log.ts";
 
-describe("Omega Night Shift Crash-Safe Workflow Tests", () => {
+describe("Omega Night Shift & Prompt 04a Tests", () => {
   const testDir = path.resolve(process.cwd(), "runs/test_night_run");
 
-  it("completes a run and saves checkpoint, report, and effects", async () => {
+  it("completes a run and saves checkpoint, report, fixes.json, and effects", async () => {
     fs.rmSync(testDir, { recursive: true, force: true });
     fs.mkdirSync(testDir, { recursive: true });
 
@@ -36,8 +36,7 @@ describe("Omega Night Shift Crash-Safe Workflow Tests", () => {
 
     const workflow = createNightWorkflow(model);
 
-    // Mock scout_scan implementation or execute with local fixture repo
-    const result = await runner.run(workflow, { input: { repo: "depwatch", owner: "theguynextd0r" } });
+    const result = await runner.run(workflow, { input: { repo: "depwatch", owner: "theguynextd0r", now: new Date().toISOString() } });
     expect(result.status).toBe("succeeded");
 
     const checkpointFile = path.join(testDir, "checkpoint.json");
@@ -81,7 +80,7 @@ describe("Omega Night Shift Crash-Safe Workflow Tests", () => {
     const workflow = createNightWorkflow(model);
 
     // Run partway or simulate crash after scout_scan by running and capturing checkpoint at superstep 1 / after scout_scan
-    await runner.run(workflow, { input: { repo: "depwatch", owner: "theguynextd0r" } });
+    await runner.run(workflow, { input: { repo: "depwatch", owner: "theguynextd0r", now: new Date().toISOString() } });
 
     // Read effects.jsonl count of scout_scan calls before resume
     const effectsPath = path.resolve(process.cwd(), "runs/test_night_run/effects.jsonl");
@@ -90,7 +89,7 @@ describe("Omega Night Shift Crash-Safe Workflow Tests", () => {
 
     // Now resume using runner.resume with the saved checkpoint
     const saved = JSON.parse(fs.readFileSync(path.join(testDir, "checkpoint.json"), "utf8"));
-    const resumedResult = await runner.resume(workflow, { input: { repo: "depwatch", owner: "theguynextd0r" } }, { checkpoint: saved.checkpoint });
+    const resumedResult = await runner.resume(workflow, { input: { repo: "depwatch", owner: "theguynextd0r", now: new Date().toISOString() } }, { checkpoint: saved.checkpoint });
 
     expect(resumedResult.status).toBe("succeeded");
 
@@ -99,5 +98,25 @@ describe("Omega Night Shift Crash-Safe Workflow Tests", () => {
 
     // scout_scan should NOT have been called again during resume
     expect(scoutStartsAfter).toBe(scoutStartsBefore);
+  });
+
+  it("fixer_plan applies transitive and no-fix rules correctly", async () => {
+    const toolsRegistry = new ToolRegistry();
+    const tools = createNightTools("test_rules");
+    for (const t of tools) toolsRegistry.register(t);
+
+    const fixerPlanTool = toolsRegistry.get("fixer_plan")!;
+    const findings: Array<{ packageName: string; packageVersion: string; direct: boolean; imported: boolean; severity: string; fixedVersion?: string }> = [
+      { packageName: "pkg-nofix", packageVersion: "1.0.0", direct: true, imported: false, severity: "HIGH" },
+      { packageName: "pkg-trans", packageVersion: "1.0.0", fixedVersion: "1.1.0", direct: false, imported: false, severity: "HIGH" },
+      { packageName: "pkg-fixable", packageVersion: "1.0.0", fixedVersion: "1.0.1", direct: true, imported: true, severity: "HIGH" }
+    ];
+
+    const plan: any = await fixerPlanTool.execute({ repo: "depwatch", findings: findings as any }, {} as any);
+    expect(plan.needsHuman.length).toBe(2);
+    expect(plan.needsHuman.some((h: any) => h.reason === "no fix published")).toBe(true);
+    expect(plan.needsHuman.some((h: any) => h.reason.includes("transitive dependency"))).toBe(true);
+    expect(plan.fixable.length).toBe(1);
+    expect(plan.fixable[0].packageName).toBe("pkg-fixable");
   });
 });

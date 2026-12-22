@@ -21,12 +21,13 @@ export function createNightWorkflow(model: any) {
       agentStep("reporter", {
         id: "reporter-agent",
         name: "Morning Report Writer",
-        instructions: "Write a short, honest Morning Report summarizing the scan and fix plan: fixed (or fixable), needs a human and why, and anything that failed. Use bullet points and be concise.",
+        instructions: "Write a 3-sentence summary at the top. Do not output versions in the summary. The table and all numbers are built by code from the tool results.",
         model: model.id,
         tools: []
       }, {
         input:
-          "Write the Morning Report for repository {{input.repo}} (owner {{input.owner}}).\n" +
+          "Write the Morning Report summary for repository {{input.repo}} (owner {{input.owner}}).\n" +
+          "Current real date and time: {{input.now}}\n" +
           "Fixable findings: {{nodes.fixer_plan.content.fixable}}\n" +
           "Needs human attention: {{nodes.fixer_plan.content.needsHuman}}."
       }),
