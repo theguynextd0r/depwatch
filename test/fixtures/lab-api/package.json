@@ -1,0 +1,25 @@
+{
+  "name": "depwatch-lab-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theguynextd0r/depwatch-lab-api.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/theguynextd0r/depwatch-lab-api/issues"
+  },
+  "homepage": "https://github.com/theguynextd0r/depwatch-lab-api#readme",
+  "dependencies": {
+    "lodash": "4.17.15",
+    "minimist": "1.2.5",
+    "request": "2.88.2"
+  }
+}
