@@ -255,8 +255,31 @@ async function main() {
         updateFixJournal(runDir, findings, fixPlan);
 
         const codeTable = generateMorningReportCodeTable(fixPlan, fixerResults);
-        const llmSummary = String(workflowResult?.output || "Morning scan completed successfully.");
-        const fullReport = `${llmSummary}\n\n${codeTable}`;
+        
+        // Extract reporter text properly (avoid [object Object])
+        let rawSummary = workflowResult?.output;
+        if (typeof rawSummary === "object" && rawSummary !== null) {
+          rawSummary = rawSummary.text || rawSummary.content || JSON.stringify(rawSummary);
+        } else if (typeof rawSummary !== "string") {
+          rawSummary = String(rawSummary || "Morning scan completed successfully.");
+        }
+        // If workflowResult.steps has reporter agent step output
+        const reporterStep = workflowResult.steps?.findLast((s: any) => s.nodeId === "reporter");
+        if (reporterStep?.output) {
+          const out = reporterStep.output;
+          if (typeof out === "string") rawSummary = out;
+          else if (typeof out.content === "string") rawSummary = out.content;
+          else if (typeof out.text === "string") rawSummary = out.text;
+        }
+
+        const localDateTime = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Africa/Lagos",
+          dateStyle: "full",
+          timeStyle: "medium"
+        }).format(new Date());
+
+        const reportTitle = `# DepWatch Morning Report - ${repoName} - ${localDateTime}`;
+        const fullReport = `${reportTitle}\n\n${rawSummary}\n\n${codeTable}`;
 
         fs.writeFileSync(path.join(runDir, "morning-report.md"), fullReport);
         fs.writeFileSync(donePath, String(new Date().toISOString()));

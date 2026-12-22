@@ -145,7 +145,7 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
         }
       }
 
-      const result = { fixable, needsHuman };
+      const result = { fixable, needsHuman, fixableCount: fixable.length, needsHumanCount: needsHuman.length };
       appendEffect(runDir, { tool: "fixer_plan", op: "complete", repo, fixableCount: fixable.length, needsHumanCount: needsHuman.length });
       return result;
     }
@@ -382,8 +382,12 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
         }
       }
 
+      const doneCount = results.filter((r) => r.status === "done").length;
+      const needsHumanCount = results.filter((r) => r.status === "needs_human").length;
+      const prCount = results.filter((r) => r.prUrl).length;
+
       appendEffect(runDir, { tool: "fixer_apply", op: "complete", repo, resultsCount: results.length });
-      return { repo, results };
+      return { repo, results, doneCount, needsHumanCount, prCount };
     }
   });
 
