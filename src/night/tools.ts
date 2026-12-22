@@ -225,17 +225,26 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
             let existingPrUrl: string | undefined = undefined;
             if (!isTestEnv) {
               try {
-                const { stdout: prsOut } = await runCmd("gh", ["pr", "list", "--head", branchName, "--state", "all", "--json", "url,number"], repoDir, 10000);
+                // Prompt 06: duplicate PRs prevention when target version changes (check open PRs whose head branch starts with "depwatch/fix-<pkg>-")
+                const { stdout: prsOut } = await runCmd("gh", ["pr", "list", "--state", "open", "--json", "headRefName,url,number"], repoDir, 10000);
                 const prs = JSON.parse(prsOut);
-                if (prs && prs.length > 0) {
-                  existingPrUrl = prs[0].url;
+                const prefix = `depwatch/fix-${pkg}-`;
+                const matchingPr = prs.find((pr: any) => pr.headRefName && pr.headRefName.startsWith(prefix));
+                if (matchingPr) {
+                  existingPrUrl = matchingPr.url;
+                } else {
+                  const { stdout: allPrsOut } = await runCmd("gh", ["pr", "list", "--head", branchName, "--state", "all", "--json", "url,number"], repoDir, 10000);
+                  const allPrs = JSON.parse(allPrsOut);
+                  if (allPrs && allPrs.length > 0) {
+                    existingPrUrl = allPrs[0].url;
+                  }
                 }
               } catch {}
             }
 
             if (existingPrUrl) {
-              saveSubStatus("done", { reason: "PR already exists", prUrl: existingPrUrl });
-              results.push({ packageName: pkg, status: "done", reason: "PR already exists", prUrl: existingPrUrl });
+              saveSubStatus("done", { reason: `PR already open (${existingPrUrl})`, prUrl: existingPrUrl });
+              results.push({ packageName: pkg, status: "done", reason: `PR already open (${existingPrUrl})`, prUrl: existingPrUrl });
               continue;
             }
 

@@ -141,31 +141,59 @@ async function main() {
   const model = getModel();
 
   const now = new Date();
-  const nightId = `night-${formatDate(now)}`;
-  const nightDir = path.resolve(process.cwd(), `runs/${nightId}`);
-  fs.mkdirSync(nightDir, { recursive: true });
 
-  const nightJsonPath = path.join(nightDir, "night.json");
-  const nightLogPath = path.join(nightDir, "night.log");
+  // Prompt 06: scan runs/night-*/night.json (newest first) and REUSE the first night whose deadline is still in the future and that has no "ended" flag
+  let reusedNightDir: string | undefined = undefined;
+  let deadline: number = 0;
+
+  const runsDir = path.resolve(process.cwd(), "runs");
+  if (fs.existsSync(runsDir)) {
+    const nightFolders = fs.readdirSync(runsDir, { withFileTypes: true })
+      .filter((d) => d.isDirectory() && d.name.startsWith("night-"))
+      .map((d) => d.name)
+      .sort()
+      .reverse();
+
+    for (const nf of nightFolders) {
+      const candidateDir = path.join(runsDir, nf);
+      const nJsonPath = path.join(candidateDir, "night.json");
+      if (fs.existsSync(nJsonPath)) {
+        try {
+          const data = JSON.parse(fs.readFileSync(nJsonPath, "utf8"));
+          if (data && !data.ended && data.deadline && data.deadline > now.getTime()) {
+            reusedNightDir = candidateDir;
+            deadline = data.deadline;
+            everyMinutes = data.everyMinutes || 30;
+            hours = data.hours || 6;
+            break;
+          }
+        } catch {}
+      }
+    }
+  }
+
+  let nightDir: string;
+  let nightJsonPath: string;
+  let nightLogPath: string;
 
   function logNight(msg: string) {
     const line = `[${formatISOTime(new Date())}] ${msg}`;
     fs.appendFileSync(nightLogPath, line + "\n");
   }
 
-  let deadline: number;
-  if (fs.existsSync(nightJsonPath)) {
-    try {
-      const savedNight = JSON.parse(fs.readFileSync(nightJsonPath, "utf8"));
-      deadline = savedNight.deadline;
-      logNight(`RESUMED night session from ${nightJsonPath}`);
-    } catch {
-      deadline = now.getTime() + hours * 3600 * 1000;
-      fs.writeFileSync(nightJsonPath, JSON.stringify({ deadline, hours, everyMinutes }, null, 2));
-    }
+  if (reusedNightDir) {
+    nightDir = reusedNightDir;
+    nightJsonPath = path.join(nightDir, "night.json");
+    nightLogPath = path.join(nightDir, "night.log");
+    logNight(`RESUMED night ${path.basename(nightDir)}`);
   } else {
+    const nightId = `night-${formatDate(now)}`;
+    nightDir = path.resolve(runsDir, nightId);
+    fs.mkdirSync(nightDir, { recursive: true });
+    nightJsonPath = path.join(nightDir, "night.json");
+    nightLogPath = path.join(nightDir, "night.log");
     deadline = now.getTime() + hours * 3600 * 1000;
-    fs.writeFileSync(nightJsonPath, JSON.stringify({ deadline, hours, everyMinutes }, null, 2));
+    fs.writeFileSync(nightJsonPath, JSON.stringify({ deadline, hours, everyMinutes, ended: false }, null, 2));
     logNight(`NIGHT START: hours=${hours}, everyMinutes=${everyMinutes}`);
   }
 
@@ -311,6 +339,11 @@ async function main() {
   }
 
   logNight("NIGHT END");
+  try {
+    const data = JSON.parse(fs.readFileSync(nightJsonPath, "utf8"));
+    data.ended = true;
+    fs.writeFileSync(nightJsonPath, JSON.stringify(data, null, 2));
+  } catch {}
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname)) {
