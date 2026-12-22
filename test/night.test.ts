@@ -6,6 +6,7 @@ import { createNightTools } from "../src/night/tools.ts";
 import { createNightWorkflow } from "../src/night/workflow.ts";
 import { checkImports } from "../src/scout/imports.ts";
 import { parsePackageLock } from "../src/scout/lockfile.ts";
+import { rankFindings } from "../src/scout/rank.ts";
 import { checkpointSaver } from "../src/cli/night.ts";
 import { RunLogger } from "../src/log.ts";
 
@@ -113,6 +114,35 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     expect(lodashImported).toBe(true);
     expect(minimistImported).toBe(true);
     expect(requestImported).toBe(false);
+
+    // 2. Rank findings and verify imported property is stored on ranked findings
+    const mockFindings = [
+      {
+        id: "CVE-2021-3807",
+        aliases: [],
+        summary: "Prototype pollution in lodash",
+        severity: "HIGH",
+        packageName: "lodash",
+        packageVersion: "4.17.15",
+        direct: true
+      },
+      {
+        id: "CVE-2021-1234",
+        aliases: [],
+        summary: "Minimist vulnerability",
+        severity: "MODERATE",
+        packageName: "minimist",
+        packageVersion: "1.2.5",
+        direct: true
+      }
+    ];
+
+    const ranked = rankFindings(mockFindings, labApiDir);
+    expect(ranked.length).toBe(2);
+    const rankedLodash = ranked.find((r) => r.packageName === "lodash");
+    const rankedMinimist = ranked.find((r) => r.packageName === "minimist");
+    expect(rankedLodash?.imported).toBe(true);
+    expect(rankedMinimist?.imported).toBe(true);
 
     // 2. Direct vs transitive parsing from package-lock.json
     const packages = parsePackageLock(labApiDir);

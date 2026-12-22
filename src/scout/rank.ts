@@ -4,6 +4,7 @@ import { checkImports } from "./imports.ts";
 export interface RankedFinding extends VulnerabilityFinding {
   score: number;
   reason: string;
+  imported: boolean;
 }
 
 export function rankFindings(findings: VulnerabilityFinding[], repoPath: string): RankedFinding[] {
@@ -59,7 +60,8 @@ export function rankFindings(findings: VulnerabilityFinding[], repoPath: string)
     ranked.push({
       ...finding,
       score,
-      reason
+      reason,
+      imported
     });
   }
 
