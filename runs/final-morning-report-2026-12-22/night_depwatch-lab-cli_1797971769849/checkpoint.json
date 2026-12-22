@@ -1,0 +1,636 @@
+{
+  "workflowRunId": "workflow_run_04247135-f268-48c1-9851-fdac4db599df",
+  "checkpoint": {
+    "id": "workflow_checkpoint_1cb4ae2a-ad25-441f-9fe5-baead342c6ce",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-22T20:36:31.713Z",
+    "completedNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-scan",
+      "scout-scan-fixer-plan",
+      "fixer-plan-fixer-apply",
+      "fixer-apply-reporter",
+      "reporter-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "repo": "depwatch-lab-cli",
+        "owner": "theguynextd0r",
+        "now": "2026-12-22T20:36:09.852Z"
+      },
+      "nodes": {
+        "input": {
+          "repo": "depwatch-lab-cli",
+          "owner": "theguynextd0r",
+          "now": "2026-12-22T20:36:09.852Z"
+        },
+        "scout_scan": {
+          "id": "tool_call_3334854f-8367-4fd3-8a4a-00a123d25cd1",
+          "name": "scout_scan",
+          "ok": true,
+          "content": {
+            "repo": "depwatch-lab-cli",
+            "findings": [
+              {
+                "id": "GHSA-7q8q-rj6j-mhjq",
+                "aliases": [
+                  "CVE-2026-67319"
+                ],
+                "summary": "Axios: Nested axios option objects can consume polluted prototype values",
+                "severity": "MODERATE",
+                "fixedVersion": "0.33.0",
+                "packageName": "axios",
+                "packageVersion": "0.21.0",
+                "direct": true,
+                "score": 130,
+                "reason": "axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).",
+                "imported": true
+              },
+              {
+                "id": "GHSA-r683-j2x4-v87g",
+                "aliases": [
+                  "CVE-2022-0235"
+                ],
+                "summary": "node-fetch forwards secure headers to untrusted sites",
+                "severity": "HIGH",
+                "fixedVersion": "2.6.7",
+                "packageName": "node-fetch",
+                "packageVersion": "2.6.0",
+                "direct": true,
+                "score": 155,
+                "reason": "node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).",
+                "imported": true
+              },
+              {
+                "id": "GHSA-rfgr-cjwv-66j6",
+                "aliases": [
+                  "CVE-2026-137201"
+                ],
+                "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                "severity": "MODERATE",
+                "fixedVersion": "5.7.3",
+                "packageName": "semver",
+                "packageVersion": "5.7.1",
+                "direct": true,
+                "score": 130,
+                "reason": "semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).",
+                "imported": true
+              }
+            ],
+            "findingsCount": 29
+          },
+          "metadata": {
+            "durationMs": 15131
+          }
+        },
+        "fixer_plan": {
+          "id": "tool_call_ea599278-9b68-4b45-a406-349d07f9773a",
+          "name": "fixer_plan",
+          "ok": true,
+          "content": {
+            "fixable": [
+              {
+                "packageName": "axios",
+                "packageVersion": "0.21.0",
+                "fixedVersion": "0.33.0",
+                "reason": "axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).",
+                "direct": true,
+                "imported": true
+              },
+              {
+                "packageName": "node-fetch",
+                "packageVersion": "2.6.0",
+                "fixedVersion": "2.6.7",
+                "reason": "node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).",
+                "direct": true,
+                "imported": true
+              },
+              {
+                "packageName": "semver",
+                "packageVersion": "5.7.1",
+                "fixedVersion": "5.7.3",
+                "reason": "semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).",
+                "direct": true,
+                "imported": true
+              }
+            ],
+            "needsHuman": [],
+            "fixableCount": 3,
+            "needsHumanCount": 0
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "fixer_apply": {
+          "id": "tool_call_e1d11a24-4392-48d6-a898-e1d012d4a637",
+          "name": "fixer_apply",
+          "ok": true,
+          "content": {
+            "repo": "depwatch-lab-cli",
+            "results": [
+              {
+                "packageName": "axios",
+                "status": "needs_human",
+                "reason": "a human closed the earlier PR; not reopening"
+              },
+              {
+                "packageName": "node-fetch",
+                "status": "done",
+                "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-cli/pull/3)",
+                "prUrl": "https://github.com/theguynextd0r/depwatch-lab-cli/pull/3"
+              },
+              {
+                "packageName": "semver",
+                "status": "done",
+                "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-cli/pull/4)",
+                "prUrl": "https://github.com/theguynextd0r/depwatch-lab-cli/pull/4"
+              }
+            ],
+            "doneCount": 2,
+            "needsHumanCount": 1,
+            "totalNeedsHuman": 1,
+            "prCount": 2,
+            "openPrCount": 2
+          },
+          "metadata": {
+            "durationMs": 5098
+          }
+        },
+        "reporter": {
+          "id": "run_7f90bb2f-e0e7-4522-9070-163d713a65c0",
+          "agentId": "reporter-agent",
+          "sessionId": "session_d92095d0-be00-4e05-831b-7ac817ff7a28",
+          "traceId": "trace_135759cb-aa84-4cf0-9de8-c17a0e52f613",
+          "content": "Summary: Three vulnerable dependencies were identified in the project: axios 0.21.0, node-fetch 2.6.0, and semver 5.7.1. Automated fixes are available for all three, but only node-fetch and semver have pull requests already opened, while the axios update requires manual intervention because a prior PR was closed. The next steps are to close the open PRs after verification and to create a new PR for axios once the issue is resolved.\n\n**Findings Table**\n\n| Package      | Current Version | Fixed Version | Status        | Reason                                                                                           | PR URL |\n|--------------|-----------------|---------------|---------------|--------------------------------------------------------------------------------------------------|--------|\n| axios        | 0.21.0          | 0.33.0        | needs_human   | a human closed the earlier PR; not reopening                                                    | – |\n| node-fetch   | 2.6.0           | 2.6.7         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/3 |\n| semver       | 5.7.1           | 5.7.3         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/4 |\n\n**Statistics**\n\n- Total vulnerable packages: **3**  \n- Packages with fixes available: **3**  \n- Packages requiring human action: **1**  \n- Packages with PRs already opened: **2**  ",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": "Summary: Three vulnerable dependencies were identified in the project: axios 0.21.0, node-fetch 2.6.0, and semver 5.7.1. Automated fixes are available for all three, but only node-fetch and semver have pull requests already opened, while the axios update requires manual intervention because a prior PR was closed. The next steps are to close the open PRs after verification and to create a new PR for axios once the issue is resolved.\n\n**Findings Table**\n\n| Package      | Current Version | Fixed Version | Status        | Reason                                                                                           | PR URL |\n|--------------|-----------------|---------------|---------------|--------------------------------------------------------------------------------------------------|--------|\n| axios        | 0.21.0          | 0.33.0        | needs_human   | a human closed the earlier PR; not reopening                                                    | – |\n| node-fetch   | 2.6.0           | 2.6.7         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/3 |\n| semver       | 5.7.1           | 5.7.3         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/4 |\n\n**Statistics**\n\n- Total vulnerable packages: **3**  \n- Packages with fixes available: **3**  \n- Packages requiring human action: **1**  \n- Packages with PRs already opened: **2**  "
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T20:36:09.853Z",
+          "endedAt": "2026-12-22T20:36:09.853Z",
+          "input": {
+            "repo": "depwatch-lab-cli",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T20:36:09.852Z"
+          },
+          "output": {
+            "repo": "depwatch-lab-cli",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T20:36:09.852Z"
+          }
+        },
+        {
+          "nodeId": "scout_scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T20:36:09.854Z",
+          "endedAt": "2026-12-22T20:36:24.987Z",
+          "input": {
+            "repo": "depwatch-lab-cli",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T20:36:09.852Z"
+          },
+          "output": {
+            "id": "tool_call_3334854f-8367-4fd3-8a4a-00a123d25cd1",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-cli",
+              "findings": [
+                {
+                  "id": "GHSA-7q8q-rj6j-mhjq",
+                  "aliases": [
+                    "CVE-2026-67319"
+                  ],
+                  "summary": "Axios: Nested axios option objects can consume polluted prototype values",
+                  "severity": "MODERATE",
+                  "fixedVersion": "0.33.0",
+                  "packageName": "axios",
+                  "packageVersion": "0.21.0",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).",
+                  "imported": true
+                },
+                {
+                  "id": "GHSA-r683-j2x4-v87g",
+                  "aliases": [
+                    "CVE-2022-0235"
+                  ],
+                  "summary": "node-fetch forwards secure headers to untrusted sites",
+                  "severity": "HIGH",
+                  "fixedVersion": "2.6.7",
+                  "packageName": "node-fetch",
+                  "packageVersion": "2.6.0",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).",
+                  "imported": true
+                },
+                {
+                  "id": "GHSA-rfgr-cjwv-66j6",
+                  "aliases": [
+                    "CVE-2026-137201"
+                  ],
+                  "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                  "severity": "MODERATE",
+                  "fixedVersion": "5.7.3",
+                  "packageName": "semver",
+                  "packageVersion": "5.7.1",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).",
+                  "imported": true
+                }
+              ],
+              "findingsCount": 29
+            },
+            "metadata": {
+              "durationMs": 15131
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_3334854f-8367-4fd3-8a4a-00a123d25cd1",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-cli",
+              "findings": [
+                {
+                  "id": "GHSA-7q8q-rj6j-mhjq",
+                  "aliases": [
+                    "CVE-2026-67319"
+                  ],
+                  "summary": "Axios: Nested axios option objects can consume polluted prototype values",
+                  "severity": "MODERATE",
+                  "fixedVersion": "0.33.0",
+                  "packageName": "axios",
+                  "packageVersion": "0.21.0",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).",
+                  "imported": true
+                },
+                {
+                  "id": "GHSA-r683-j2x4-v87g",
+                  "aliases": [
+                    "CVE-2022-0235"
+                  ],
+                  "summary": "node-fetch forwards secure headers to untrusted sites",
+                  "severity": "HIGH",
+                  "fixedVersion": "2.6.7",
+                  "packageName": "node-fetch",
+                  "packageVersion": "2.6.0",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).",
+                  "imported": true
+                },
+                {
+                  "id": "GHSA-rfgr-cjwv-66j6",
+                  "aliases": [
+                    "CVE-2026-137201"
+                  ],
+                  "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                  "severity": "MODERATE",
+                  "fixedVersion": "5.7.3",
+                  "packageName": "semver",
+                  "packageVersion": "5.7.1",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).",
+                  "imported": true
+                }
+              ],
+              "findingsCount": 29
+            },
+            "metadata": {
+              "durationMs": 15131
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T20:36:24.988Z",
+          "endedAt": "2026-12-22T20:36:24.989Z",
+          "input": {
+            "id": "tool_call_3334854f-8367-4fd3-8a4a-00a123d25cd1",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-cli",
+              "findings": [
+                {
+                  "id": "GHSA-7q8q-rj6j-mhjq",
+                  "aliases": [
+                    "CVE-2026-67319"
+                  ],
+                  "summary": "Axios: Nested axios option objects can consume polluted prototype values",
+                  "severity": "MODERATE",
+                  "fixedVersion": "0.33.0",
+                  "packageName": "axios",
+                  "packageVersion": "0.21.0",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).",
+                  "imported": true
+                },
+                {
+                  "id": "GHSA-r683-j2x4-v87g",
+                  "aliases": [
+                    "CVE-2022-0235"
+                  ],
+                  "summary": "node-fetch forwards secure headers to untrusted sites",
+                  "severity": "HIGH",
+                  "fixedVersion": "2.6.7",
+                  "packageName": "node-fetch",
+                  "packageVersion": "2.6.0",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).",
+                  "imported": true
+                },
+                {
+                  "id": "GHSA-rfgr-cjwv-66j6",
+                  "aliases": [
+                    "CVE-2026-137201"
+                  ],
+                  "summary": "node-semver has Regular Expression Denial of Service (ReDoS) in range parsing",
+                  "severity": "MODERATE",
+                  "fixedVersion": "5.7.3",
+                  "packageName": "semver",
+                  "packageVersion": "5.7.1",
+                  "direct": true,
+                  "score": 130,
+                  "reason": "semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).",
+                  "imported": true
+                }
+              ],
+              "findingsCount": 29
+            },
+            "metadata": {
+              "durationMs": 15131
+            }
+          },
+          "output": {
+            "id": "tool_call_ea599278-9b68-4b45-a406-349d07f9773a",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [
+                {
+                  "packageName": "axios",
+                  "packageVersion": "0.21.0",
+                  "fixedVersion": "0.33.0",
+                  "reason": "axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).",
+                  "direct": true,
+                  "imported": true
+                },
+                {
+                  "packageName": "node-fetch",
+                  "packageVersion": "2.6.0",
+                  "fixedVersion": "2.6.7",
+                  "reason": "node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).",
+                  "direct": true,
+                  "imported": true
+                },
+                {
+                  "packageName": "semver",
+                  "packageVersion": "5.7.1",
+                  "fixedVersion": "5.7.3",
+                  "reason": "semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).",
+                  "direct": true,
+                  "imported": true
+                }
+              ],
+              "needsHuman": [],
+              "fixableCount": 3,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_ea599278-9b68-4b45-a406-349d07f9773a",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [
+                {
+                  "packageName": "axios",
+                  "packageVersion": "0.21.0",
+                  "fixedVersion": "0.33.0",
+                  "reason": "axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).",
+                  "direct": true,
+                  "imported": true
+                },
+                {
+                  "packageName": "node-fetch",
+                  "packageVersion": "2.6.0",
+                  "fixedVersion": "2.6.7",
+                  "reason": "node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).",
+                  "direct": true,
+                  "imported": true
+                },
+                {
+                  "packageName": "semver",
+                  "packageVersion": "5.7.1",
+                  "fixedVersion": "5.7.3",
+                  "reason": "semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).",
+                  "direct": true,
+                  "imported": true
+                }
+              ],
+              "needsHuman": [],
+              "fixableCount": 3,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_apply",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T20:36:24.990Z",
+          "endedAt": "2026-12-22T20:36:30.089Z",
+          "input": {
+            "id": "tool_call_ea599278-9b68-4b45-a406-349d07f9773a",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [
+                {
+                  "packageName": "axios",
+                  "packageVersion": "0.21.0",
+                  "fixedVersion": "0.33.0",
+                  "reason": "axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).",
+                  "direct": true,
+                  "imported": true
+                },
+                {
+                  "packageName": "node-fetch",
+                  "packageVersion": "2.6.0",
+                  "fixedVersion": "2.6.7",
+                  "reason": "node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).",
+                  "direct": true,
+                  "imported": true
+                },
+                {
+                  "packageName": "semver",
+                  "packageVersion": "5.7.1",
+                  "fixedVersion": "5.7.3",
+                  "reason": "semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).",
+                  "direct": true,
+                  "imported": true
+                }
+              ],
+              "needsHuman": [],
+              "fixableCount": 3,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "output": {
+            "id": "tool_call_e1d11a24-4392-48d6-a898-e1d012d4a637",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-cli",
+              "results": [
+                {
+                  "packageName": "axios",
+                  "status": "needs_human",
+                  "reason": "a human closed the earlier PR; not reopening"
+                },
+                {
+                  "packageName": "node-fetch",
+                  "status": "done",
+                  "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-cli/pull/3)",
+                  "prUrl": "https://github.com/theguynextd0r/depwatch-lab-cli/pull/3"
+                },
+                {
+                  "packageName": "semver",
+                  "status": "done",
+                  "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-cli/pull/4)",
+                  "prUrl": "https://github.com/theguynextd0r/depwatch-lab-cli/pull/4"
+                }
+              ],
+              "doneCount": 2,
+              "needsHumanCount": 1,
+              "totalNeedsHuman": 1,
+              "prCount": 2,
+              "openPrCount": 2
+            },
+            "metadata": {
+              "durationMs": 5098
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_e1d11a24-4392-48d6-a898-e1d012d4a637",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-cli",
+              "results": [
+                {
+                  "packageName": "axios",
+                  "status": "needs_human",
+                  "reason": "a human closed the earlier PR; not reopening"
+                },
+                {
+                  "packageName": "node-fetch",
+                  "status": "done",
+                  "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-cli/pull/3)",
+                  "prUrl": "https://github.com/theguynextd0r/depwatch-lab-cli/pull/3"
+                },
+                {
+                  "packageName": "semver",
+                  "status": "done",
+                  "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-cli/pull/4)",
+                  "prUrl": "https://github.com/theguynextd0r/depwatch-lab-cli/pull/4"
+                }
+              ],
+              "doneCount": 2,
+              "needsHumanCount": 1,
+              "totalNeedsHuman": 1,
+              "prCount": 2,
+              "openPrCount": 2
+            },
+            "metadata": {
+              "durationMs": 5098
+            }
+          }
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T20:36:30.091Z",
+          "endedAt": "2026-12-22T20:36:31.662Z",
+          "input": "Fixable: [{\"packageName\":\"axios\",\"packageVersion\":\"0.21.0\",\"fixedVersion\":\"0.33.0\",\"reason\":\"axios@0.21.0 (GHSA-7q8q-rj6j-mhjq): Moderate severity, direct dependency, imported in source, fix available (0.33.0).\",\"direct\":true,\"imported\":true},{\"packageName\":\"node-fetch\",\"packageVersion\":\"2.6.0\",\"fixedVersion\":\"2.6.7\",\"reason\":\"node-fetch@2.6.0 (GHSA-r683-j2x4-v87g): High severity, direct dependency, imported in source, fix available (2.6.7).\",\"direct\":true,\"imported\":true},{\"packageName\":\"semver\",\"packageVersion\":\"5.7.1\",\"fixedVersion\":\"5.7.3\",\"reason\":\"semver@5.7.1 (GHSA-rfgr-cjwv-66j6): Moderate severity, direct dependency, imported in source, fix available (5.7.3).\",\"direct\":true,\"imported\":true}]\nNeeds human: \nFixer results: [{\"packageName\":\"axios\",\"status\":\"needs_human\",\"reason\":\"a human closed the earlier PR; not reopening\"},{\"packageName\":\"node-fetch\",\"status\":\"done\",\"reason\":\"PR already open (https://github.com/theguynextd0r/depwatch-lab-cli/pull/3)\",\"prUrl\":\"https://github.com/theguynextd0r/depwatch-lab-cli/pull/3\"},{\"packageName\":\"semver\",\"status\":\"done\",\"reason\":\"PR already open (https://github.com/theguynextd0r/depwatch-lab-cli/pull/4)\",\"prUrl\":\"https://github.com/theguynextd0r/depwatch-lab-cli/pull/4\"}]",
+          "output": {
+            "id": "run_7f90bb2f-e0e7-4522-9070-163d713a65c0",
+            "agentId": "reporter-agent",
+            "sessionId": "session_d92095d0-be00-4e05-831b-7ac817ff7a28",
+            "traceId": "trace_135759cb-aa84-4cf0-9de8-c17a0e52f613",
+            "content": "Summary: Three vulnerable dependencies were identified in the project: axios 0.21.0, node-fetch 2.6.0, and semver 5.7.1. Automated fixes are available for all three, but only node-fetch and semver have pull requests already opened, while the axios update requires manual intervention because a prior PR was closed. The next steps are to close the open PRs after verification and to create a new PR for axios once the issue is resolved.\n\n**Findings Table**\n\n| Package      | Current Version | Fixed Version | Status        | Reason                                                                                           | PR URL |\n|--------------|-----------------|---------------|---------------|--------------------------------------------------------------------------------------------------|--------|\n| axios        | 0.21.0          | 0.33.0        | needs_human   | a human closed the earlier PR; not reopening                                                    | – |\n| node-fetch   | 2.6.0           | 2.6.7         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/3 |\n| semver       | 5.7.1           | 5.7.3         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/4 |\n\n**Statistics**\n\n- Total vulnerable packages: **3**  \n- Packages with fixes available: **3**  \n- Packages requiring human action: **1**  \n- Packages with PRs already opened: **2**  ",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_7f90bb2f-e0e7-4522-9070-163d713a65c0",
+          "runtimeTraceId": "trace_135759cb-aa84-4cf0-9de8-c17a0e52f613"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T20:36:31.664Z",
+          "endedAt": "2026-12-22T20:36:31.665Z",
+          "input": "Summary: Three vulnerable dependencies were identified in the project: axios 0.21.0, node-fetch 2.6.0, and semver 5.7.1. Automated fixes are available for all three, but only node-fetch and semver have pull requests already opened, while the axios update requires manual intervention because a prior PR was closed. The next steps are to close the open PRs after verification and to create a new PR for axios once the issue is resolved.\n\n**Findings Table**\n\n| Package      | Current Version | Fixed Version | Status        | Reason                                                                                           | PR URL |\n|--------------|-----------------|---------------|---------------|--------------------------------------------------------------------------------------------------|--------|\n| axios        | 0.21.0          | 0.33.0        | needs_human   | a human closed the earlier PR; not reopening                                                    | – |\n| node-fetch   | 2.6.0           | 2.6.7         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/3 |\n| semver       | 5.7.1           | 5.7.3         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/4 |\n\n**Statistics**\n\n- Total vulnerable packages: **3**  \n- Packages with fixes available: **3**  \n- Packages requiring human action: **1**  \n- Packages with PRs already opened: **2**  ",
+          "output": "Summary: Three vulnerable dependencies were identified in the project: axios 0.21.0, node-fetch 2.6.0, and semver 5.7.1. Automated fixes are available for all three, but only node-fetch and semver have pull requests already opened, while the axios update requires manual intervention because a prior PR was closed. The next steps are to close the open PRs after verification and to create a new PR for axios once the issue is resolved.\n\n**Findings Table**\n\n| Package      | Current Version | Fixed Version | Status        | Reason                                                                                           | PR URL |\n|--------------|-----------------|---------------|---------------|--------------------------------------------------------------------------------------------------|--------|\n| axios        | 0.21.0          | 0.33.0        | needs_human   | a human closed the earlier PR; not reopening                                                    | – |\n| node-fetch   | 2.6.0           | 2.6.7         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/3 |\n| semver       | 5.7.1           | 5.7.3         | done          | PR already open                                                                                 | https://github.com/theguynextd0r/depwatch-lab-cli/pull/4 |\n\n**Statistics**\n\n- Total vulnerable packages: **3**  \n- Packages with fixes available: **3**  \n- Packages requiring human action: **1**  \n- Packages with PRs already opened: **2**  "
+        }
+      ]
+    },
+    "graphFingerprint": "b010d9c4bfeb0b33bd9619eb1aa2dbbb25663b0e1641895ebff0444f090c3240"
+  }
+}
