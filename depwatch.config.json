@@ -12,6 +12,10 @@
     {
       "owner": "theguynextd0r",
       "name": "depwatch-lab-cli"
+    },
+    {
+      "owner": "theguynextd0r",
+      "name": "depwatch-lab-web"
     }
   ]
 }
