@@ -77,11 +77,7 @@ async function main() {
     for (const t of createNightTools(runId)) tools.register(t);
 
     const providers = new ProviderRegistry();
-    if (model instanceof EchoModelProvider) {
-      providers.register(model);
-    } else {
-      providers.register(model);
-    }
+    providers.register(model);
 
     const runtime = new OmegaRuntime({ tools, providers });
     const agentSpec = {

@@ -1,3 +1,1 @@
-- MAJOR BUG typescript:S9383 src/cli/scan.ts:71 - Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.
-- MINOR CODE_SMELL typescript:S7773 src/scout/osv.ts:212 - Prefer `Number.parseFloat` over `parseFloat`.
-- MINOR CODE_SMELL typescript:S7773 src/scout/osv.ts:213 - Prefer `Number.isNaN` over `isNaN`.
+- MAJOR BUG typescript:S3923 src/cli/night.ts:80 - Remove this conditional structure or edit its code blocks so that they're not all the same.
