@@ -182,8 +182,8 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
   const fixerApply = tool({
     name: "fixer_apply",
     description: "Apply fixes for fixable direct findings: branch, npm install, test, push, draft PR, and SonarQube quality gate check.",
-    inputSchema: { repo: "string", owner: "string", fixable: "array" },
-    execute: async ({ repo, owner, fixable }: { repo: string; owner?: string; fixable: Array<{ packageName: string; packageVersion: string; fixedVersion: string; reason?: string }> }) => {
+    inputSchema: { repo: "string", owner: "string", fixable: "array", needsHumanPlanCount: "number" },
+    execute: async ({ repo, owner, fixable, needsHumanPlanCount }: { repo: string; owner?: string; fixable: Array<{ packageName: string; packageVersion: string; fixedVersion: string; reason?: string }>; needsHumanPlanCount?: number }) => {
       const config = loadConfig();
       const targetOwner = owner || config.owner || "theguynextd0r";
       validateRepoOwner(targetOwner, config);
@@ -448,11 +448,12 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
       }
 
       const doneCount = results.filter((r) => r.status === "done").length;
-      const needsHumanCount = results.filter((r) => r.status === "needs_human").length;
-      const prCount = results.filter((r) => r.prUrl).length;
+      const fixerNeedsHumanCount = results.filter((r) => r.status === "needs_human").length;
+      const totalNeedsHuman = (needsHumanPlanCount || 0) + fixerNeedsHumanCount;
+      const openPrCount = results.filter((r) => r.status === "done" && r.prUrl).length;
 
       appendEffect(runDir, { tool: "fixer_apply", op: "complete", repo, resultsCount: results.length });
-      return { repo, results, doneCount, needsHumanCount, prCount };
+      return { repo, results, doneCount, needsHumanCount: fixerNeedsHumanCount, totalNeedsHuman, prCount: openPrCount, openPrCount };
     }
   });
 

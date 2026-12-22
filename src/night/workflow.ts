@@ -19,23 +19,20 @@ export function createNightWorkflow(model: any) {
         arguments: { repo: "{{input.repo}}", findings: "{{nodes.scout_scan.content.findings}}" }
       }),
       toolStep("fixer_apply", "fixer_apply", {
-        arguments: { repo: "{{input.repo}}", owner: "{{input.owner}}", fixable: "{{nodes.fixer_plan.content.fixable}}" }
+        arguments: { repo: "{{input.repo}}", owner: "{{input.owner}}", fixable: "{{nodes.fixer_plan.content.fixable}}", needsHumanPlanCount: "{{nodes.fixer_plan.content.needsHumanCount}}" }
       }),
       agentStep("reporter", {
         id: "reporter-agent",
         name: "Morning Report Writer",
-        instructions: "Write a 3-sentence summary at the top. Do not output versions, tables, or check marks in the summary. The findings table and all numbers are built entirely by code from the tool results.",
+        instructions: "Write 3 plain sentences using only these numbers, never contradict them.",
         model: model.id,
         tools: []
       }, {
         input:
-          "Write the Morning Report summary for repository {{input.repo}} (owner {{input.owner}}).\n" +
-          "Current real date and time: {{input.now}}\n" +
-          "Fixable count: {{nodes.fixer_plan.content.fixableCount}}\n" +
-          "Needs human count: {{nodes.fixer_plan.content.needsHumanCount}}.\n" +
-          "Fixer done count: {{nodes.fixer_apply.content.doneCount}}\n" +
-          "Fixer needs human count: {{nodes.fixer_apply.content.needsHumanCount}}.\n" +
-          "Do not include any version numbers, tables, or check marks in your 3-sentence summary."
+          "Vulnerable packages: {{nodes.fixer_plan.content.findings?.length || (nodes.fixer_plan.content.fixableCount + nodes.fixer_plan.content.needsHumanCount)}}\n" +
+          "Draft PRs open (tested + SonarQube-checked): {{nodes.fixer_apply.content.openPrCount}}\n" +
+          "Need a human: {{nodes.fixer_apply.content.totalNeedsHuman}}\n" +
+          "Run time: {{input.now}}"
       }),
       outputStep("final", { inputFrom: "nodes.reporter.content" })
     ]
