@@ -1,0 +1,20 @@
+{
+  "ejs": {
+    "status": "done",
+    "branch": "depwatch/fix-ejs-3.1.10",
+    "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-web/pull/1)",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-web/pull/1"
+  },
+  "follow-redirects": {
+    "status": "done",
+    "branch": "depwatch/fix-follow-redirects-1.16.0",
+    "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-web/pull/2)",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-web/pull/2"
+  },
+  "ws": {
+    "status": "done",
+    "branch": "depwatch/fix-ws-7.5.14",
+    "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-web/pull/3)",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-web/pull/3"
+  }
+}

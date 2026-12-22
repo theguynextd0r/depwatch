@@ -1,0 +1,252 @@
+{
+  "workflowRunId": "workflow_run_8594c782-1831-42e2-996e-f198d888c554",
+  "checkpoint": {
+    "id": "workflow_checkpoint_88ea4889-d2bb-4dea-b45f-3b21c70ddd8b",
+    "phase": "failed",
+    "superstep": 4,
+    "createdAt": "2026-12-22T15:32:33.247Z",
+    "completedNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-scan",
+      "scout-scan-fixer-plan",
+      "fixer-plan-fixer-apply",
+      "fixer-apply-reporter"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "repo": "depwatch",
+        "owner": "theguynextd0r",
+        "now": "2026-12-22T15:32:31.991Z"
+      },
+      "nodes": {
+        "input": {
+          "repo": "depwatch",
+          "owner": "theguynextd0r",
+          "now": "2026-12-22T15:32:31.991Z"
+        },
+        "scout_scan": {
+          "id": "tool_call_11c7d8e2-ddae-434b-8605-1861004888bc",
+          "name": "scout_scan",
+          "ok": true,
+          "content": {
+            "repo": "depwatch",
+            "findings": []
+          },
+          "metadata": {
+            "durationMs": 6
+          }
+        },
+        "fixer_plan": {
+          "id": "tool_call_dd109a17-8d03-488c-84fa-f73e9fdc7cb4",
+          "name": "fixer_plan",
+          "ok": true,
+          "content": {
+            "fixable": [],
+            "needsHuman": [],
+            "fixableCount": 0,
+            "needsHumanCount": 0
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "fixer_apply": {
+          "id": "tool_call_1703b082-b9ce-4fe6-8747-85aaf19964a0",
+          "name": "fixer_apply",
+          "ok": true,
+          "content": {
+            "repo": "depwatch",
+            "results": [],
+            "doneCount": 0,
+            "needsHumanCount": 0,
+            "prCount": 0
+          },
+          "metadata": {
+            "durationMs": 5
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T15:32:31.992Z",
+          "endedAt": "2026-12-22T15:32:31.992Z",
+          "input": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T15:32:31.991Z"
+          },
+          "output": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T15:32:31.991Z"
+          }
+        },
+        {
+          "nodeId": "scout_scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T15:32:31.992Z",
+          "endedAt": "2026-12-22T15:32:31.999Z",
+          "input": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T15:32:31.991Z"
+          },
+          "output": {
+            "id": "tool_call_11c7d8e2-ddae-434b-8605-1861004888bc",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_11c7d8e2-ddae-434b-8605-1861004888bc",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T15:32:31.999Z",
+          "endedAt": "2026-12-22T15:32:32.000Z",
+          "input": {
+            "id": "tool_call_11c7d8e2-ddae-434b-8605-1861004888bc",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "output": {
+            "id": "tool_call_dd109a17-8d03-488c-84fa-f73e9fdc7cb4",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_dd109a17-8d03-488c-84fa-f73e9fdc7cb4",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_apply",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T15:32:32.000Z",
+          "endedAt": "2026-12-22T15:32:32.006Z",
+          "input": {
+            "id": "tool_call_dd109a17-8d03-488c-84fa-f73e9fdc7cb4",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "output": {
+            "id": "tool_call_1703b082-b9ce-4fe6-8747-85aaf19964a0",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "results": [],
+              "doneCount": 0,
+              "needsHumanCount": 0,
+              "prCount": 0
+            },
+            "metadata": {
+              "durationMs": 5
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_1703b082-b9ce-4fe6-8747-85aaf19964a0",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "results": [],
+              "doneCount": 0,
+              "needsHumanCount": 0,
+              "prCount": 0
+            },
+            "metadata": {
+              "durationMs": 5
+            }
+          }
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "agent",
+          "status": "failed",
+          "superstep": 4,
+          "startedAt": "2026-12-22T15:32:32.007Z",
+          "endedAt": "2026-12-22T15:32:33.246Z",
+          "input": "Write the Morning Report summary for repository depwatch (owner theguynextd0r).\nCurrent real date and time: 2026-12-22T15:32:31.991Z\nFixable count: \nNeeds human count: .\nFixer done count: .\nFixer needs human count: .\nDo not include any version numbers, tables, or check marks in your 3-sentence summary.",
+          "error": "Model provider groq failed: 400 {\"error\":{\"message\":\"Tool choice is none, but model called a tool\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\"name\\\": \\\"repo_browser.print_tree\\\", \\\"arguments\\\": {\\\"path\\\": \\\"\\\", \\\"depth\\\": 2}\\n}\",\"status_code\":400}}"
+        }
+      ]
+    },
+    "graphFingerprint": "be21c169e32c409fcac6f4e8a8074afd0a1086c84cd315dae083865f48bac07d"
+  }
+}

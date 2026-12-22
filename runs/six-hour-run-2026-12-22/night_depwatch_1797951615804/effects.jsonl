@@ -1,0 +1,6 @@
+{"tool":"scout_scan","op":"start","repo":"depwatch","timestamp":"2026-12-22T15:00:15.811Z"}
+{"tool":"scout_scan","op":"complete","repo":"depwatch","findingsCount":0,"timestamp":"2026-12-22T15:00:15.820Z"}
+{"tool":"fixer_plan","op":"start","repo":"depwatch","findingsCount":0,"timestamp":"2026-12-22T15:00:15.822Z"}
+{"tool":"fixer_plan","op":"complete","repo":"depwatch","fixableCount":0,"needsHumanCount":0,"timestamp":"2026-12-22T15:00:15.823Z"}
+{"tool":"fixer_apply","op":"start","repo":"depwatch","fixableCount":0,"timestamp":"2026-12-22T15:00:15.839Z"}
+{"tool":"fixer_apply","op":"complete","repo":"depwatch","resultsCount":0,"timestamp":"2026-12-22T15:00:15.847Z"}

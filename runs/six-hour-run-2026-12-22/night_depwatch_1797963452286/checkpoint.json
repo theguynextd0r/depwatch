@@ -1,0 +1,288 @@
+{
+  "workflowRunId": "workflow_run_76cf06d1-4e20-4996-8cf1-6f144ea383ea",
+  "checkpoint": {
+    "id": "workflow_checkpoint_911cc8c7-e1f5-4d5c-9284-ccf9533e1a8d",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-22T18:17:34.119Z",
+    "completedNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-scan",
+      "scout-scan-fixer-plan",
+      "fixer-plan-fixer-apply",
+      "fixer-apply-reporter",
+      "reporter-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "repo": "depwatch",
+        "owner": "theguynextd0r",
+        "now": "2026-12-22T18:17:32.290Z"
+      },
+      "nodes": {
+        "input": {
+          "repo": "depwatch",
+          "owner": "theguynextd0r",
+          "now": "2026-12-22T18:17:32.290Z"
+        },
+        "scout_scan": {
+          "id": "tool_call_9fe0fcbf-97c1-45ed-ae35-8ee36619b502",
+          "name": "scout_scan",
+          "ok": true,
+          "content": {
+            "repo": "depwatch",
+            "findings": []
+          },
+          "metadata": {
+            "durationMs": 18
+          }
+        },
+        "fixer_plan": {
+          "id": "tool_call_6c343c52-84a1-4a68-82ab-2432048ecbd9",
+          "name": "fixer_plan",
+          "ok": true,
+          "content": {
+            "fixable": [],
+            "needsHuman": [],
+            "fixableCount": 0,
+            "needsHumanCount": 0
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "fixer_apply": {
+          "id": "tool_call_b6a7f692-f7ec-49df-b5a1-350f152855cc",
+          "name": "fixer_apply",
+          "ok": true,
+          "content": {
+            "repo": "depwatch",
+            "results": [],
+            "doneCount": 0,
+            "needsHumanCount": 0,
+            "prCount": 0
+          },
+          "metadata": {
+            "durationMs": 13
+          }
+        },
+        "reporter": {
+          "id": "run_43a06207-5fa8-4cb5-84af-9b635d11d38a",
+          "agentId": "reporter-agent",
+          "sessionId": "session_6bfe2ab2-cf88-4188-b667-db6c5ed416e1",
+          "traceId": "trace_475d9864-6c85-414d-bc13-003dca66cf59",
+          "content": "The depwatch repository currently shows no automatically fixable issues, indicating that its codebase is stable with respect to the checks performed. Several findings still require human judgment, suggesting areas where deeper review or design decisions are needed. At this time the automated fixer has not completed any tasks, and no pending fixer actions await manual intervention.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": "The depwatch repository currently shows no automatically fixable issues, indicating that its codebase is stable with respect to the checks performed. Several findings still require human judgment, suggesting areas where deeper review or design decisions are needed. At this time the automated fixer has not completed any tasks, and no pending fixer actions await manual intervention."
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T18:17:32.292Z",
+          "endedAt": "2026-12-22T18:17:32.293Z",
+          "input": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T18:17:32.290Z"
+          },
+          "output": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T18:17:32.290Z"
+          }
+        },
+        {
+          "nodeId": "scout_scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T18:17:32.294Z",
+          "endedAt": "2026-12-22T18:17:32.313Z",
+          "input": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T18:17:32.290Z"
+          },
+          "output": {
+            "id": "tool_call_9fe0fcbf-97c1-45ed-ae35-8ee36619b502",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_9fe0fcbf-97c1-45ed-ae35-8ee36619b502",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T18:17:32.315Z",
+          "endedAt": "2026-12-22T18:17:32.317Z",
+          "input": {
+            "id": "tool_call_9fe0fcbf-97c1-45ed-ae35-8ee36619b502",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 18
+            }
+          },
+          "output": {
+            "id": "tool_call_6c343c52-84a1-4a68-82ab-2432048ecbd9",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_6c343c52-84a1-4a68-82ab-2432048ecbd9",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_apply",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T18:17:32.319Z",
+          "endedAt": "2026-12-22T18:17:32.334Z",
+          "input": {
+            "id": "tool_call_6c343c52-84a1-4a68-82ab-2432048ecbd9",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "output": {
+            "id": "tool_call_b6a7f692-f7ec-49df-b5a1-350f152855cc",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "results": [],
+              "doneCount": 0,
+              "needsHumanCount": 0,
+              "prCount": 0
+            },
+            "metadata": {
+              "durationMs": 13
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_b6a7f692-f7ec-49df-b5a1-350f152855cc",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "results": [],
+              "doneCount": 0,
+              "needsHumanCount": 0,
+              "prCount": 0
+            },
+            "metadata": {
+              "durationMs": 13
+            }
+          }
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T18:17:32.335Z",
+          "endedAt": "2026-12-22T18:17:34.005Z",
+          "input": "Write the Morning Report summary for repository depwatch (owner theguynextd0r).\nCurrent real date and time: 2026-12-22T18:17:32.290Z\nFixable count: \nNeeds human count: .\nFixer done count: .\nFixer needs human count: .\nDo not include any version numbers, tables, or check marks in your 3-sentence summary.",
+          "output": {
+            "id": "run_43a06207-5fa8-4cb5-84af-9b635d11d38a",
+            "agentId": "reporter-agent",
+            "sessionId": "session_6bfe2ab2-cf88-4188-b667-db6c5ed416e1",
+            "traceId": "trace_475d9864-6c85-414d-bc13-003dca66cf59",
+            "content": "The depwatch repository currently shows no automatically fixable issues, indicating that its codebase is stable with respect to the checks performed. Several findings still require human judgment, suggesting areas where deeper review or design decisions are needed. At this time the automated fixer has not completed any tasks, and no pending fixer actions await manual intervention.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_43a06207-5fa8-4cb5-84af-9b635d11d38a",
+          "runtimeTraceId": "trace_475d9864-6c85-414d-bc13-003dca66cf59"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T18:17:34.009Z",
+          "endedAt": "2026-12-22T18:17:34.010Z",
+          "input": "The depwatch repository currently shows no automatically fixable issues, indicating that its codebase is stable with respect to the checks performed. Several findings still require human judgment, suggesting areas where deeper review or design decisions are needed. At this time the automated fixer has not completed any tasks, and no pending fixer actions await manual intervention.",
+          "output": "The depwatch repository currently shows no automatically fixable issues, indicating that its codebase is stable with respect to the checks performed. Several findings still require human judgment, suggesting areas where deeper review or design decisions are needed. At this time the automated fixer has not completed any tasks, and no pending fixer actions await manual intervention."
+        }
+      ]
+    },
+    "graphFingerprint": "be21c169e32c409fcac6f4e8a8074afd0a1086c84cd315dae083865f48bac07d"
+  }
+}

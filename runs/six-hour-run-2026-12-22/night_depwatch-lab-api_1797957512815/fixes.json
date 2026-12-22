@@ -1,0 +1,34 @@
+{
+  "minimist": {
+    "status": "done",
+    "branch": "depwatch/fix-minimist-1.2.6",
+    "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-api/pull/1)",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-api/pull/1"
+  },
+  "lodash": {
+    "status": "done",
+    "branch": "depwatch/fix-lodash-4.18.0",
+    "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-api/pull/2)",
+    "prUrl": "https://github.com/theguynextd0r/depwatch-lab-api/pull/2"
+  },
+  "form-data": {
+    "status": "needs_human",
+    "reason": "needs human attention"
+  },
+  "request": {
+    "status": "needs_human",
+    "reason": "needs human attention"
+  },
+  "qs": {
+    "status": "needs_human",
+    "reason": "needs human attention"
+  },
+  "tough-cookie": {
+    "status": "needs_human",
+    "reason": "needs human attention"
+  },
+  "uuid": {
+    "status": "needs_human",
+    "reason": "needs human attention"
+  }
+}

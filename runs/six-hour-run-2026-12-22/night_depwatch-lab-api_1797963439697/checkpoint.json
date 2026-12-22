@@ -1,0 +1,903 @@
+{
+  "workflowRunId": "workflow_run_08c51238-3a0d-4a1e-9630-b1e0b252b148",
+  "checkpoint": {
+    "id": "workflow_checkpoint_c2d13441-c38b-434d-b538-6811618d539c",
+    "phase": "failed",
+    "superstep": 4,
+    "createdAt": "2026-12-22T18:17:32.256Z",
+    "completedNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-scan",
+      "scout-scan-fixer-plan",
+      "fixer-plan-fixer-apply",
+      "fixer-apply-reporter"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "repo": "depwatch-lab-api",
+        "owner": "theguynextd0r",
+        "now": "2026-12-22T18:17:19.748Z"
+      },
+      "nodes": {
+        "input": {
+          "repo": "depwatch-lab-api",
+          "owner": "theguynextd0r",
+          "now": "2026-12-22T18:17:19.748Z"
+        },
+        "scout_scan": {
+          "id": "tool_call_0493420b-49b8-4d4b-999a-ee1f2edf296d",
+          "name": "scout_scan",
+          "ok": true,
+          "content": {
+            "repo": "depwatch-lab-api",
+            "findings": [
+              {
+                "id": "GHSA-xvch-5gv4-984h",
+                "aliases": [
+                  "CVE-2021-44906"
+                ],
+                "summary": "Prototype Pollution in minimist",
+                "severity": "CRITICAL",
+                "fixedVersion": "1.2.6",
+                "packageName": "minimist",
+                "packageVersion": "1.2.5",
+                "direct": true,
+                "score": 180,
+                "reason": "minimist@1.2.5 (GHSA-xvch-5gv4-984h): Critical severity, direct dependency, imported in source, fix available (1.2.6)."
+              },
+              {
+                "id": "GHSA-r5fr-rjxr-66jc",
+                "aliases": [
+                  "CVE-2026-4800"
+                ],
+                "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+                "severity": "HIGH",
+                "fixedVersion": "4.18.0",
+                "packageName": "lodash",
+                "packageVersion": "4.17.15",
+                "direct": true,
+                "score": 155,
+                "reason": "lodash@4.17.15 (GHSA-r5fr-rjxr-66jc): High severity, direct dependency, imported in source, fix available (4.18.0)."
+              },
+              {
+                "id": "GHSA-hmw2-7cc7-3qxx",
+                "aliases": [
+                  "CVE-2026-12143"
+                ],
+                "summary": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames",
+                "severity": "HIGH",
+                "fixedVersion": "2.5.6",
+                "packageName": "form-data",
+                "packageVersion": "2.3.3",
+                "direct": false,
+                "score": 75,
+                "reason": "form-data@2.3.3 (GHSA-hmw2-7cc7-3qxx): High severity, transitive dependency, not imported in source, fix available (2.5.6)."
+              },
+              {
+                "id": "GHSA-p8p7-x288-28g6",
+                "aliases": [
+                  "CVE-2023-28155"
+                ],
+                "summary": "Server-Side Request Forgery in Request",
+                "severity": "MODERATE",
+                "fixedVersion": "3.0.0",
+                "packageName": "request",
+                "packageVersion": "2.88.2",
+                "direct": true,
+                "score": 100,
+                "reason": "request@2.88.2 (GHSA-p8p7-x288-28g6): Moderate severity, direct dependency, not imported in source, fix available (3.0.0)."
+              },
+              {
+                "id": "GHSA-4mjr-xmp4-gh2g",
+                "aliases": [
+                  "CVE-2026-82417"
+                ],
+                "summary": "qs: Denial of Service via Attacker Controlled isBuffer",
+                "severity": "MODERATE",
+                "fixedVersion": "6.16.0",
+                "packageName": "qs",
+                "packageVersion": "6.5.6",
+                "direct": false,
+                "score": 50,
+                "reason": "qs@6.5.6 (GHSA-4mjr-xmp4-gh2g): Moderate severity, transitive dependency, not imported in source, fix available (6.16.0)."
+              },
+              {
+                "id": "GHSA-72xf-g2v4-qvf3",
+                "aliases": [
+                  "CVE-2023-26136"
+                ],
+                "summary": "tough-cookie Prototype Pollution vulnerability",
+                "severity": "MODERATE",
+                "fixedVersion": "4.1.3",
+                "packageName": "tough-cookie",
+                "packageVersion": "2.5.0",
+                "direct": false,
+                "score": 50,
+                "reason": "tough-cookie@2.5.0 (GHSA-72xf-g2v4-qvf3): Moderate severity, transitive dependency, not imported in source, fix available (4.1.3)."
+              },
+              {
+                "id": "GHSA-w5hq-g745-h8pq",
+                "aliases": [
+                  "CVE-2026-41907",
+                  "CVE-2026-41988"
+                ],
+                "summary": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+                "severity": "MODERATE",
+                "fixedVersion": "11.1.1",
+                "packageName": "uuid",
+                "packageVersion": "3.4.0",
+                "direct": false,
+                "score": 50,
+                "reason": "uuid@3.4.0 (GHSA-w5hq-g745-h8pq): Moderate severity, transitive dependency, not imported in source, fix available (11.1.1)."
+              }
+            ]
+          },
+          "metadata": {
+            "durationMs": 7850
+          }
+        },
+        "fixer_plan": {
+          "id": "tool_call_f0c31e73-88c1-406c-a15e-b49c06e8340a",
+          "name": "fixer_plan",
+          "ok": true,
+          "content": {
+            "fixable": [
+              {
+                "packageName": "minimist",
+                "packageVersion": "1.2.5",
+                "fixedVersion": "1.2.6",
+                "reason": "minimist@1.2.5 (GHSA-xvch-5gv4-984h): Critical severity, direct dependency, imported in source, fix available (1.2.6).",
+                "direct": true,
+                "imported": false
+              },
+              {
+                "packageName": "lodash",
+                "packageVersion": "4.17.15",
+                "fixedVersion": "4.18.0",
+                "reason": "lodash@4.17.15 (GHSA-r5fr-rjxr-66jc): High severity, direct dependency, imported in source, fix available (4.18.0).",
+                "direct": true,
+                "imported": false
+              }
+            ],
+            "needsHuman": [
+              {
+                "packageName": "form-data",
+                "packageVersion": "2.3.3",
+                "reason": "comes in via transitive dependency; upgrade or replace parent",
+                "direct": false,
+                "imported": false
+              },
+              {
+                "packageName": "request",
+                "packageVersion": "2.88.2",
+                "reason": "Major version jump",
+                "direct": true,
+                "imported": false
+              },
+              {
+                "packageName": "qs",
+                "packageVersion": "6.5.6",
+                "reason": "comes in via transitive dependency; upgrade or replace parent",
+                "direct": false,
+                "imported": false
+              },
+              {
+                "packageName": "tough-cookie",
+                "packageVersion": "2.5.0",
+                "reason": "comes in via transitive dependency; upgrade or replace parent",
+                "direct": false,
+                "imported": false
+              },
+              {
+                "packageName": "uuid",
+                "packageVersion": "3.4.0",
+                "reason": "comes in via transitive dependency; upgrade or replace parent",
+                "direct": false,
+                "imported": false
+              }
+            ],
+            "fixableCount": 2,
+            "needsHumanCount": 5
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "fixer_apply": {
+          "id": "tool_call_36a4efc1-eb45-44ea-ab7c-9cb6c655fee0",
+          "name": "fixer_apply",
+          "ok": true,
+          "content": {
+            "repo": "depwatch-lab-api",
+            "results": [
+              {
+                "packageName": "minimist",
+                "status": "done",
+                "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-api/pull/1)",
+                "prUrl": "https://github.com/theguynextd0r/depwatch-lab-api/pull/1"
+              },
+              {
+                "packageName": "lodash",
+                "status": "done",
+                "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-api/pull/2)",
+                "prUrl": "https://github.com/theguynextd0r/depwatch-lab-api/pull/2"
+              }
+            ],
+            "doneCount": 2,
+            "needsHumanCount": 0,
+            "prCount": 2
+          },
+          "metadata": {
+            "durationMs": 2777
+          }
+        }
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T18:17:19.761Z",
+          "endedAt": "2026-12-22T18:17:19.766Z",
+          "input": {
+            "repo": "depwatch-lab-api",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T18:17:19.748Z"
+          },
+          "output": {
+            "repo": "depwatch-lab-api",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T18:17:19.748Z"
+          }
+        },
+        {
+          "nodeId": "scout_scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T18:17:19.770Z",
+          "endedAt": "2026-12-22T18:17:27.627Z",
+          "input": {
+            "repo": "depwatch-lab-api",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T18:17:19.748Z"
+          },
+          "output": {
+            "id": "tool_call_0493420b-49b8-4d4b-999a-ee1f2edf296d",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-api",
+              "findings": [
+                {
+                  "id": "GHSA-xvch-5gv4-984h",
+                  "aliases": [
+                    "CVE-2021-44906"
+                  ],
+                  "summary": "Prototype Pollution in minimist",
+                  "severity": "CRITICAL",
+                  "fixedVersion": "1.2.6",
+                  "packageName": "minimist",
+                  "packageVersion": "1.2.5",
+                  "direct": true,
+                  "score": 180,
+                  "reason": "minimist@1.2.5 (GHSA-xvch-5gv4-984h): Critical severity, direct dependency, imported in source, fix available (1.2.6)."
+                },
+                {
+                  "id": "GHSA-r5fr-rjxr-66jc",
+                  "aliases": [
+                    "CVE-2026-4800"
+                  ],
+                  "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+                  "severity": "HIGH",
+                  "fixedVersion": "4.18.0",
+                  "packageName": "lodash",
+                  "packageVersion": "4.17.15",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "lodash@4.17.15 (GHSA-r5fr-rjxr-66jc): High severity, direct dependency, imported in source, fix available (4.18.0)."
+                },
+                {
+                  "id": "GHSA-hmw2-7cc7-3qxx",
+                  "aliases": [
+                    "CVE-2026-12143"
+                  ],
+                  "summary": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames",
+                  "severity": "HIGH",
+                  "fixedVersion": "2.5.6",
+                  "packageName": "form-data",
+                  "packageVersion": "2.3.3",
+                  "direct": false,
+                  "score": 75,
+                  "reason": "form-data@2.3.3 (GHSA-hmw2-7cc7-3qxx): High severity, transitive dependency, not imported in source, fix available (2.5.6)."
+                },
+                {
+                  "id": "GHSA-p8p7-x288-28g6",
+                  "aliases": [
+                    "CVE-2023-28155"
+                  ],
+                  "summary": "Server-Side Request Forgery in Request",
+                  "severity": "MODERATE",
+                  "fixedVersion": "3.0.0",
+                  "packageName": "request",
+                  "packageVersion": "2.88.2",
+                  "direct": true,
+                  "score": 100,
+                  "reason": "request@2.88.2 (GHSA-p8p7-x288-28g6): Moderate severity, direct dependency, not imported in source, fix available (3.0.0)."
+                },
+                {
+                  "id": "GHSA-4mjr-xmp4-gh2g",
+                  "aliases": [
+                    "CVE-2026-82417"
+                  ],
+                  "summary": "qs: Denial of Service via Attacker Controlled isBuffer",
+                  "severity": "MODERATE",
+                  "fixedVersion": "6.16.0",
+                  "packageName": "qs",
+                  "packageVersion": "6.5.6",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "qs@6.5.6 (GHSA-4mjr-xmp4-gh2g): Moderate severity, transitive dependency, not imported in source, fix available (6.16.0)."
+                },
+                {
+                  "id": "GHSA-72xf-g2v4-qvf3",
+                  "aliases": [
+                    "CVE-2023-26136"
+                  ],
+                  "summary": "tough-cookie Prototype Pollution vulnerability",
+                  "severity": "MODERATE",
+                  "fixedVersion": "4.1.3",
+                  "packageName": "tough-cookie",
+                  "packageVersion": "2.5.0",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "tough-cookie@2.5.0 (GHSA-72xf-g2v4-qvf3): Moderate severity, transitive dependency, not imported in source, fix available (4.1.3)."
+                },
+                {
+                  "id": "GHSA-w5hq-g745-h8pq",
+                  "aliases": [
+                    "CVE-2026-41907",
+                    "CVE-2026-41988"
+                  ],
+                  "summary": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+                  "severity": "MODERATE",
+                  "fixedVersion": "11.1.1",
+                  "packageName": "uuid",
+                  "packageVersion": "3.4.0",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "uuid@3.4.0 (GHSA-w5hq-g745-h8pq): Moderate severity, transitive dependency, not imported in source, fix available (11.1.1)."
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 7850
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_0493420b-49b8-4d4b-999a-ee1f2edf296d",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-api",
+              "findings": [
+                {
+                  "id": "GHSA-xvch-5gv4-984h",
+                  "aliases": [
+                    "CVE-2021-44906"
+                  ],
+                  "summary": "Prototype Pollution in minimist",
+                  "severity": "CRITICAL",
+                  "fixedVersion": "1.2.6",
+                  "packageName": "minimist",
+                  "packageVersion": "1.2.5",
+                  "direct": true,
+                  "score": 180,
+                  "reason": "minimist@1.2.5 (GHSA-xvch-5gv4-984h): Critical severity, direct dependency, imported in source, fix available (1.2.6)."
+                },
+                {
+                  "id": "GHSA-r5fr-rjxr-66jc",
+                  "aliases": [
+                    "CVE-2026-4800"
+                  ],
+                  "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+                  "severity": "HIGH",
+                  "fixedVersion": "4.18.0",
+                  "packageName": "lodash",
+                  "packageVersion": "4.17.15",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "lodash@4.17.15 (GHSA-r5fr-rjxr-66jc): High severity, direct dependency, imported in source, fix available (4.18.0)."
+                },
+                {
+                  "id": "GHSA-hmw2-7cc7-3qxx",
+                  "aliases": [
+                    "CVE-2026-12143"
+                  ],
+                  "summary": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames",
+                  "severity": "HIGH",
+                  "fixedVersion": "2.5.6",
+                  "packageName": "form-data",
+                  "packageVersion": "2.3.3",
+                  "direct": false,
+                  "score": 75,
+                  "reason": "form-data@2.3.3 (GHSA-hmw2-7cc7-3qxx): High severity, transitive dependency, not imported in source, fix available (2.5.6)."
+                },
+                {
+                  "id": "GHSA-p8p7-x288-28g6",
+                  "aliases": [
+                    "CVE-2023-28155"
+                  ],
+                  "summary": "Server-Side Request Forgery in Request",
+                  "severity": "MODERATE",
+                  "fixedVersion": "3.0.0",
+                  "packageName": "request",
+                  "packageVersion": "2.88.2",
+                  "direct": true,
+                  "score": 100,
+                  "reason": "request@2.88.2 (GHSA-p8p7-x288-28g6): Moderate severity, direct dependency, not imported in source, fix available (3.0.0)."
+                },
+                {
+                  "id": "GHSA-4mjr-xmp4-gh2g",
+                  "aliases": [
+                    "CVE-2026-82417"
+                  ],
+                  "summary": "qs: Denial of Service via Attacker Controlled isBuffer",
+                  "severity": "MODERATE",
+                  "fixedVersion": "6.16.0",
+                  "packageName": "qs",
+                  "packageVersion": "6.5.6",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "qs@6.5.6 (GHSA-4mjr-xmp4-gh2g): Moderate severity, transitive dependency, not imported in source, fix available (6.16.0)."
+                },
+                {
+                  "id": "GHSA-72xf-g2v4-qvf3",
+                  "aliases": [
+                    "CVE-2023-26136"
+                  ],
+                  "summary": "tough-cookie Prototype Pollution vulnerability",
+                  "severity": "MODERATE",
+                  "fixedVersion": "4.1.3",
+                  "packageName": "tough-cookie",
+                  "packageVersion": "2.5.0",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "tough-cookie@2.5.0 (GHSA-72xf-g2v4-qvf3): Moderate severity, transitive dependency, not imported in source, fix available (4.1.3)."
+                },
+                {
+                  "id": "GHSA-w5hq-g745-h8pq",
+                  "aliases": [
+                    "CVE-2026-41907",
+                    "CVE-2026-41988"
+                  ],
+                  "summary": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+                  "severity": "MODERATE",
+                  "fixedVersion": "11.1.1",
+                  "packageName": "uuid",
+                  "packageVersion": "3.4.0",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "uuid@3.4.0 (GHSA-w5hq-g745-h8pq): Moderate severity, transitive dependency, not imported in source, fix available (11.1.1)."
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 7850
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T18:17:27.636Z",
+          "endedAt": "2026-12-22T18:17:27.639Z",
+          "input": {
+            "id": "tool_call_0493420b-49b8-4d4b-999a-ee1f2edf296d",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-api",
+              "findings": [
+                {
+                  "id": "GHSA-xvch-5gv4-984h",
+                  "aliases": [
+                    "CVE-2021-44906"
+                  ],
+                  "summary": "Prototype Pollution in minimist",
+                  "severity": "CRITICAL",
+                  "fixedVersion": "1.2.6",
+                  "packageName": "minimist",
+                  "packageVersion": "1.2.5",
+                  "direct": true,
+                  "score": 180,
+                  "reason": "minimist@1.2.5 (GHSA-xvch-5gv4-984h): Critical severity, direct dependency, imported in source, fix available (1.2.6)."
+                },
+                {
+                  "id": "GHSA-r5fr-rjxr-66jc",
+                  "aliases": [
+                    "CVE-2026-4800"
+                  ],
+                  "summary": "lodash vulnerable to Code Injection via `_.template` imports key names",
+                  "severity": "HIGH",
+                  "fixedVersion": "4.18.0",
+                  "packageName": "lodash",
+                  "packageVersion": "4.17.15",
+                  "direct": true,
+                  "score": 155,
+                  "reason": "lodash@4.17.15 (GHSA-r5fr-rjxr-66jc): High severity, direct dependency, imported in source, fix available (4.18.0)."
+                },
+                {
+                  "id": "GHSA-hmw2-7cc7-3qxx",
+                  "aliases": [
+                    "CVE-2026-12143"
+                  ],
+                  "summary": "form-data: CRLF injection in form-data via unescaped multipart field names and filenames",
+                  "severity": "HIGH",
+                  "fixedVersion": "2.5.6",
+                  "packageName": "form-data",
+                  "packageVersion": "2.3.3",
+                  "direct": false,
+                  "score": 75,
+                  "reason": "form-data@2.3.3 (GHSA-hmw2-7cc7-3qxx): High severity, transitive dependency, not imported in source, fix available (2.5.6)."
+                },
+                {
+                  "id": "GHSA-p8p7-x288-28g6",
+                  "aliases": [
+                    "CVE-2023-28155"
+                  ],
+                  "summary": "Server-Side Request Forgery in Request",
+                  "severity": "MODERATE",
+                  "fixedVersion": "3.0.0",
+                  "packageName": "request",
+                  "packageVersion": "2.88.2",
+                  "direct": true,
+                  "score": 100,
+                  "reason": "request@2.88.2 (GHSA-p8p7-x288-28g6): Moderate severity, direct dependency, not imported in source, fix available (3.0.0)."
+                },
+                {
+                  "id": "GHSA-4mjr-xmp4-gh2g",
+                  "aliases": [
+                    "CVE-2026-82417"
+                  ],
+                  "summary": "qs: Denial of Service via Attacker Controlled isBuffer",
+                  "severity": "MODERATE",
+                  "fixedVersion": "6.16.0",
+                  "packageName": "qs",
+                  "packageVersion": "6.5.6",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "qs@6.5.6 (GHSA-4mjr-xmp4-gh2g): Moderate severity, transitive dependency, not imported in source, fix available (6.16.0)."
+                },
+                {
+                  "id": "GHSA-72xf-g2v4-qvf3",
+                  "aliases": [
+                    "CVE-2023-26136"
+                  ],
+                  "summary": "tough-cookie Prototype Pollution vulnerability",
+                  "severity": "MODERATE",
+                  "fixedVersion": "4.1.3",
+                  "packageName": "tough-cookie",
+                  "packageVersion": "2.5.0",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "tough-cookie@2.5.0 (GHSA-72xf-g2v4-qvf3): Moderate severity, transitive dependency, not imported in source, fix available (4.1.3)."
+                },
+                {
+                  "id": "GHSA-w5hq-g745-h8pq",
+                  "aliases": [
+                    "CVE-2026-41907",
+                    "CVE-2026-41988"
+                  ],
+                  "summary": "uuid: Missing buffer bounds check in v3/v5/v6 when buf is provided",
+                  "severity": "MODERATE",
+                  "fixedVersion": "11.1.1",
+                  "packageName": "uuid",
+                  "packageVersion": "3.4.0",
+                  "direct": false,
+                  "score": 50,
+                  "reason": "uuid@3.4.0 (GHSA-w5hq-g745-h8pq): Moderate severity, transitive dependency, not imported in source, fix available (11.1.1)."
+                }
+              ]
+            },
+            "metadata": {
+              "durationMs": 7850
+            }
+          },
+          "output": {
+            "id": "tool_call_f0c31e73-88c1-406c-a15e-b49c06e8340a",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [
+                {
+                  "packageName": "minimist",
+                  "packageVersion": "1.2.5",
+                  "fixedVersion": "1.2.6",
+                  "reason": "minimist@1.2.5 (GHSA-xvch-5gv4-984h): Critical severity, direct dependency, imported in source, fix available (1.2.6).",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "lodash",
+                  "packageVersion": "4.17.15",
+                  "fixedVersion": "4.18.0",
+                  "reason": "lodash@4.17.15 (GHSA-r5fr-rjxr-66jc): High severity, direct dependency, imported in source, fix available (4.18.0).",
+                  "direct": true,
+                  "imported": false
+                }
+              ],
+              "needsHuman": [
+                {
+                  "packageName": "form-data",
+                  "packageVersion": "2.3.3",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "request",
+                  "packageVersion": "2.88.2",
+                  "reason": "Major version jump",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "qs",
+                  "packageVersion": "6.5.6",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "tough-cookie",
+                  "packageVersion": "2.5.0",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "uuid",
+                  "packageVersion": "3.4.0",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                }
+              ],
+              "fixableCount": 2,
+              "needsHumanCount": 5
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f0c31e73-88c1-406c-a15e-b49c06e8340a",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [
+                {
+                  "packageName": "minimist",
+                  "packageVersion": "1.2.5",
+                  "fixedVersion": "1.2.6",
+                  "reason": "minimist@1.2.5 (GHSA-xvch-5gv4-984h): Critical severity, direct dependency, imported in source, fix available (1.2.6).",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "lodash",
+                  "packageVersion": "4.17.15",
+                  "fixedVersion": "4.18.0",
+                  "reason": "lodash@4.17.15 (GHSA-r5fr-rjxr-66jc): High severity, direct dependency, imported in source, fix available (4.18.0).",
+                  "direct": true,
+                  "imported": false
+                }
+              ],
+              "needsHuman": [
+                {
+                  "packageName": "form-data",
+                  "packageVersion": "2.3.3",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "request",
+                  "packageVersion": "2.88.2",
+                  "reason": "Major version jump",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "qs",
+                  "packageVersion": "6.5.6",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "tough-cookie",
+                  "packageVersion": "2.5.0",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "uuid",
+                  "packageVersion": "3.4.0",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                }
+              ],
+              "fixableCount": 2,
+              "needsHumanCount": 5
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_apply",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T18:17:27.645Z",
+          "endedAt": "2026-12-22T18:17:30.424Z",
+          "input": {
+            "id": "tool_call_f0c31e73-88c1-406c-a15e-b49c06e8340a",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [
+                {
+                  "packageName": "minimist",
+                  "packageVersion": "1.2.5",
+                  "fixedVersion": "1.2.6",
+                  "reason": "minimist@1.2.5 (GHSA-xvch-5gv4-984h): Critical severity, direct dependency, imported in source, fix available (1.2.6).",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "lodash",
+                  "packageVersion": "4.17.15",
+                  "fixedVersion": "4.18.0",
+                  "reason": "lodash@4.17.15 (GHSA-r5fr-rjxr-66jc): High severity, direct dependency, imported in source, fix available (4.18.0).",
+                  "direct": true,
+                  "imported": false
+                }
+              ],
+              "needsHuman": [
+                {
+                  "packageName": "form-data",
+                  "packageVersion": "2.3.3",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "request",
+                  "packageVersion": "2.88.2",
+                  "reason": "Major version jump",
+                  "direct": true,
+                  "imported": false
+                },
+                {
+                  "packageName": "qs",
+                  "packageVersion": "6.5.6",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "tough-cookie",
+                  "packageVersion": "2.5.0",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                },
+                {
+                  "packageName": "uuid",
+                  "packageVersion": "3.4.0",
+                  "reason": "comes in via transitive dependency; upgrade or replace parent",
+                  "direct": false,
+                  "imported": false
+                }
+              ],
+              "fixableCount": 2,
+              "needsHumanCount": 5
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_36a4efc1-eb45-44ea-ab7c-9cb6c655fee0",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-api",
+              "results": [
+                {
+                  "packageName": "minimist",
+                  "status": "done",
+                  "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-api/pull/1)",
+                  "prUrl": "https://github.com/theguynextd0r/depwatch-lab-api/pull/1"
+                },
+                {
+                  "packageName": "lodash",
+                  "status": "done",
+                  "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-api/pull/2)",
+                  "prUrl": "https://github.com/theguynextd0r/depwatch-lab-api/pull/2"
+                }
+              ],
+              "doneCount": 2,
+              "needsHumanCount": 0,
+              "prCount": 2
+            },
+            "metadata": {
+              "durationMs": 2777
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_36a4efc1-eb45-44ea-ab7c-9cb6c655fee0",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch-lab-api",
+              "results": [
+                {
+                  "packageName": "minimist",
+                  "status": "done",
+                  "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-api/pull/1)",
+                  "prUrl": "https://github.com/theguynextd0r/depwatch-lab-api/pull/1"
+                },
+                {
+                  "packageName": "lodash",
+                  "status": "done",
+                  "reason": "PR already open (https://github.com/theguynextd0r/depwatch-lab-api/pull/2)",
+                  "prUrl": "https://github.com/theguynextd0r/depwatch-lab-api/pull/2"
+                }
+              ],
+              "doneCount": 2,
+              "needsHumanCount": 0,
+              "prCount": 2
+            },
+            "metadata": {
+              "durationMs": 2777
+            }
+          }
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "agent",
+          "status": "failed",
+          "superstep": 4,
+          "startedAt": "2026-12-22T18:17:30.430Z",
+          "endedAt": "2026-12-22T18:17:32.256Z",
+          "input": "Write the Morning Report summary for repository depwatch-lab-api (owner theguynextd0r).\nCurrent real date and time: 2026-12-22T18:17:19.748Z\nFixable count: \nNeeds human count: .\nFixer done count: .\nFixer needs human count: .\nDo not include any version numbers, tables, or check marks in your 3-sentence summary.",
+          "error": "Model provider groq failed: 400 {\"error\":{\"message\":\"Tool choice is none, but model called a tool\",\"type\":\"invalid_request_error\",\"code\":\"tool_use_failed\",\"failed_generation\":\"{\\\"name\\\": \\\"repo_browser.search\\\", \\\"arguments\\\": {\\\"path\\\": \\\"\\\", \\\"query\\\": \\\"depwatch-lab-api\\\", \\\"max_results\\\": 20}\\n}\",\"status_code\":400}}"
+        }
+      ]
+    },
+    "graphFingerprint": "be21c169e32c409fcac6f4e8a8074afd0a1086c84cd315dae083865f48bac07d"
+  }
+}

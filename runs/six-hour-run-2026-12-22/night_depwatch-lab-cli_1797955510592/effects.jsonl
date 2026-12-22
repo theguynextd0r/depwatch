@@ -1,0 +1,6 @@
+{"tool":"scout_scan","op":"start","repo":"depwatch-lab-cli","timestamp":"2026-12-22T16:05:10.597Z"}
+{"tool":"scout_scan","op":"complete","repo":"depwatch-lab-cli","findingsCount":3,"timestamp":"2026-12-22T16:05:28.672Z"}
+{"tool":"fixer_plan","op":"start","repo":"depwatch-lab-cli","findingsCount":3,"timestamp":"2026-12-22T16:05:28.676Z"}
+{"tool":"fixer_plan","op":"complete","repo":"depwatch-lab-cli","fixableCount":3,"needsHumanCount":0,"timestamp":"2026-12-22T16:05:28.676Z"}
+{"tool":"fixer_apply","op":"start","repo":"depwatch-lab-cli","fixableCount":3,"timestamp":"2026-12-22T16:05:28.680Z"}
+{"tool":"fixer_apply","op":"complete","repo":"depwatch-lab-cli","resultsCount":3,"timestamp":"2026-12-22T16:05:33.715Z"}

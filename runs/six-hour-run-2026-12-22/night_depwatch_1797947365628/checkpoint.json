@@ -1,0 +1,288 @@
+{
+  "workflowRunId": "workflow_run_8ccd0979-f85c-4bf6-8cd8-48daf8aaecdd",
+  "checkpoint": {
+    "id": "workflow_checkpoint_0ef1f344-1afe-4100-b1b4-7172a9b3464d",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-22T13:49:28.054Z",
+    "completedNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-scan",
+      "scout-scan-fixer-plan",
+      "fixer-plan-fixer-apply",
+      "fixer-apply-reporter",
+      "reporter-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "repo": "depwatch",
+        "owner": "theguynextd0r",
+        "now": "2026-12-22T13:49:25.632Z"
+      },
+      "nodes": {
+        "input": {
+          "repo": "depwatch",
+          "owner": "theguynextd0r",
+          "now": "2026-12-22T13:49:25.632Z"
+        },
+        "scout_scan": {
+          "id": "tool_call_f907ce75-291c-4ba7-95d8-c95025f6cc38",
+          "name": "scout_scan",
+          "ok": true,
+          "content": {
+            "repo": "depwatch",
+            "findings": []
+          },
+          "metadata": {
+            "durationMs": 10
+          }
+        },
+        "fixer_plan": {
+          "id": "tool_call_286b1be8-6d08-4033-ac52-1d778f56fa11",
+          "name": "fixer_plan",
+          "ok": true,
+          "content": {
+            "fixable": [],
+            "needsHuman": [],
+            "fixableCount": 0,
+            "needsHumanCount": 0
+          },
+          "metadata": {
+            "durationMs": 1
+          }
+        },
+        "fixer_apply": {
+          "id": "tool_call_c2928470-defd-4265-af2f-a9fdddab4d1a",
+          "name": "fixer_apply",
+          "ok": true,
+          "content": {
+            "repo": "depwatch",
+            "results": [],
+            "doneCount": 0,
+            "needsHumanCount": 0,
+            "prCount": 0
+          },
+          "metadata": {
+            "durationMs": 13
+          }
+        },
+        "reporter": {
+          "id": "run_fbdfedec-0060-460c-b2cc-dca2ec2ed683",
+          "agentId": "reporter-agent",
+          "sessionId": "session_c37bc8b6-f7a8-4859-ab14-3ca4d81d41bd",
+          "traceId": "trace_f28a3f49-89d0-4a1d-b5d3-aee4772997ec",
+          "content": "{\n  \"action\": \"browser.search\",\n  \"action_input\": {\n    \"query\": \"depwatch theguynextd0r GitHub repository\",\n    \"top_n\": 10,\n    \"recency_days\": null,\n    \"source\": \"news\"\n  }\n}",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": "{\n  \"action\": \"browser.search\",\n  \"action_input\": {\n    \"query\": \"depwatch theguynextd0r GitHub repository\",\n    \"top_n\": 10,\n    \"recency_days\": null,\n    \"source\": \"news\"\n  }\n}"
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T13:49:25.633Z",
+          "endedAt": "2026-12-22T13:49:25.634Z",
+          "input": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T13:49:25.632Z"
+          },
+          "output": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T13:49:25.632Z"
+          }
+        },
+        {
+          "nodeId": "scout_scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T13:49:25.636Z",
+          "endedAt": "2026-12-22T13:49:25.647Z",
+          "input": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T13:49:25.632Z"
+          },
+          "output": {
+            "id": "tool_call_f907ce75-291c-4ba7-95d8-c95025f6cc38",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 10
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_f907ce75-291c-4ba7-95d8-c95025f6cc38",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 10
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T13:49:25.649Z",
+          "endedAt": "2026-12-22T13:49:25.651Z",
+          "input": {
+            "id": "tool_call_f907ce75-291c-4ba7-95d8-c95025f6cc38",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 10
+            }
+          },
+          "output": {
+            "id": "tool_call_286b1be8-6d08-4033-ac52-1d778f56fa11",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_286b1be8-6d08-4033-ac52-1d778f56fa11",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_apply",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T13:49:25.652Z",
+          "endedAt": "2026-12-22T13:49:25.666Z",
+          "input": {
+            "id": "tool_call_286b1be8-6d08-4033-ac52-1d778f56fa11",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 1
+            }
+          },
+          "output": {
+            "id": "tool_call_c2928470-defd-4265-af2f-a9fdddab4d1a",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "results": [],
+              "doneCount": 0,
+              "needsHumanCount": 0,
+              "prCount": 0
+            },
+            "metadata": {
+              "durationMs": 13
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_c2928470-defd-4265-af2f-a9fdddab4d1a",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "results": [],
+              "doneCount": 0,
+              "needsHumanCount": 0,
+              "prCount": 0
+            },
+            "metadata": {
+              "durationMs": 13
+            }
+          }
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T13:49:25.669Z",
+          "endedAt": "2026-12-22T13:49:28.046Z",
+          "input": "Write the Morning Report summary for repository depwatch (owner theguynextd0r).\nCurrent real date and time: 2026-12-22T13:49:25.632Z\nFixable count: \nNeeds human count: .\nFixer done count: .\nFixer needs human count: .\nDo not include any version numbers, tables, or check marks in your 3-sentence summary.",
+          "output": {
+            "id": "run_fbdfedec-0060-460c-b2cc-dca2ec2ed683",
+            "agentId": "reporter-agent",
+            "sessionId": "session_c37bc8b6-f7a8-4859-ab14-3ca4d81d41bd",
+            "traceId": "trace_f28a3f49-89d0-4a1d-b5d3-aee4772997ec",
+            "content": "{\n  \"action\": \"browser.search\",\n  \"action_input\": {\n    \"query\": \"depwatch theguynextd0r GitHub repository\",\n    \"top_n\": 10,\n    \"recency_days\": null,\n    \"source\": \"news\"\n  }\n}",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_fbdfedec-0060-460c-b2cc-dca2ec2ed683",
+          "runtimeTraceId": "trace_f28a3f49-89d0-4a1d-b5d3-aee4772997ec"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T13:49:28.049Z",
+          "endedAt": "2026-12-22T13:49:28.049Z",
+          "input": "{\n  \"action\": \"browser.search\",\n  \"action_input\": {\n    \"query\": \"depwatch theguynextd0r GitHub repository\",\n    \"top_n\": 10,\n    \"recency_days\": null,\n    \"source\": \"news\"\n  }\n}",
+          "output": "{\n  \"action\": \"browser.search\",\n  \"action_input\": {\n    \"query\": \"depwatch theguynextd0r GitHub repository\",\n    \"top_n\": 10,\n    \"recency_days\": null,\n    \"source\": \"news\"\n  }\n}"
+        }
+      ]
+    },
+    "graphFingerprint": "be21c169e32c409fcac6f4e8a8074afd0a1086c84cd315dae083865f48bac07d"
+  }
+}

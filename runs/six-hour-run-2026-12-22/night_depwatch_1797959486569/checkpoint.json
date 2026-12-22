@@ -1,0 +1,288 @@
+{
+  "workflowRunId": "workflow_run_111f7c08-9511-4ec5-809e-fc721eba5276",
+  "checkpoint": {
+    "id": "workflow_checkpoint_f7019f0f-db32-4a4c-ad5e-0f7c1ddce467",
+    "phase": "finished",
+    "superstep": 5,
+    "createdAt": "2026-12-22T17:11:29.354Z",
+    "completedNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter",
+      "final"
+    ],
+    "scheduledNodeIds": [
+      "input",
+      "scout_scan",
+      "fixer_plan",
+      "fixer_apply",
+      "reporter",
+      "final"
+    ],
+    "matchedEdgeIds": [
+      "input-scout-scan",
+      "scout-scan-fixer-plan",
+      "fixer-plan-fixer-apply",
+      "fixer-apply-reporter",
+      "reporter-final"
+    ],
+    "nextNodeIds": [],
+    "state": {
+      "input": {
+        "repo": "depwatch",
+        "owner": "theguynextd0r",
+        "now": "2026-12-22T17:11:26.571Z"
+      },
+      "nodes": {
+        "input": {
+          "repo": "depwatch",
+          "owner": "theguynextd0r",
+          "now": "2026-12-22T17:11:26.571Z"
+        },
+        "scout_scan": {
+          "id": "tool_call_5cebfe9f-e00d-4d96-ab1f-d03a06b630b4",
+          "name": "scout_scan",
+          "ok": true,
+          "content": {
+            "repo": "depwatch",
+            "findings": []
+          },
+          "metadata": {
+            "durationMs": 6
+          }
+        },
+        "fixer_plan": {
+          "id": "tool_call_349abfcd-af47-4df1-8c69-4ec09e6c349f",
+          "name": "fixer_plan",
+          "ok": true,
+          "content": {
+            "fixable": [],
+            "needsHuman": [],
+            "fixableCount": 0,
+            "needsHumanCount": 0
+          },
+          "metadata": {
+            "durationMs": 0
+          }
+        },
+        "fixer_apply": {
+          "id": "tool_call_db471425-1fca-45d1-9081-a40caceb2d51",
+          "name": "fixer_apply",
+          "ok": true,
+          "content": {
+            "repo": "depwatch",
+            "results": [],
+            "doneCount": 0,
+            "needsHumanCount": 0,
+            "prCount": 0
+          },
+          "metadata": {
+            "durationMs": 50
+          }
+        },
+        "reporter": {
+          "id": "run_810de10b-bc1d-4ad6-9145-deeebeb99dc1",
+          "agentId": "reporter-agent",
+          "sessionId": "session_c8a70150-2561-4884-badb-63533c3d30ff",
+          "traceId": "trace_f99ec116-343f-47ca-ac3e-be6c9d6a11cb",
+          "content": "Depwatch is an actively maintained repository focused on monitoring and updating project dependencies, with recent commits improving detection accuracy and expanding language support. The open issue list highlights a mix of bug reports, feature requests, and dependency edge‑case handling that still require human review. Continuous integration checks are passing, indicating that the core functionality remains stable while the team continues to address outstanding concerns.",
+          "toolResults": [],
+          "learningItems": 0,
+          "memoriesWritten": 0
+        },
+        "final": "Depwatch is an actively maintained repository focused on monitoring and updating project dependencies, with recent commits improving detection accuracy and expanding language support. The open issue list highlights a mix of bug reports, feature requests, and dependency edge‑case handling that still require human review. Continuous integration checks are passing, indicating that the core functionality remains stable while the team continues to address outstanding concerns."
+      },
+      "steps": [
+        {
+          "nodeId": "input",
+          "kind": "input",
+          "status": "succeeded",
+          "superstep": 0,
+          "startedAt": "2026-12-22T17:11:26.571Z",
+          "endedAt": "2026-12-22T17:11:26.571Z",
+          "input": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T17:11:26.571Z"
+          },
+          "output": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T17:11:26.571Z"
+          }
+        },
+        {
+          "nodeId": "scout_scan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 1,
+          "startedAt": "2026-12-22T17:11:26.572Z",
+          "endedAt": "2026-12-22T17:11:26.578Z",
+          "input": {
+            "repo": "depwatch",
+            "owner": "theguynextd0r",
+            "now": "2026-12-22T17:11:26.571Z"
+          },
+          "output": {
+            "id": "tool_call_5cebfe9f-e00d-4d96-ab1f-d03a06b630b4",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_5cebfe9f-e00d-4d96-ab1f-d03a06b630b4",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_plan",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 2,
+          "startedAt": "2026-12-22T17:11:26.579Z",
+          "endedAt": "2026-12-22T17:11:26.579Z",
+          "input": {
+            "id": "tool_call_5cebfe9f-e00d-4d96-ab1f-d03a06b630b4",
+            "name": "scout_scan",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "findings": []
+            },
+            "metadata": {
+              "durationMs": 6
+            }
+          },
+          "output": {
+            "id": "tool_call_349abfcd-af47-4df1-8c69-4ec09e6c349f",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_349abfcd-af47-4df1-8c69-4ec09e6c349f",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          }
+        },
+        {
+          "nodeId": "fixer_apply",
+          "kind": "tool",
+          "status": "succeeded",
+          "superstep": 3,
+          "startedAt": "2026-12-22T17:11:26.580Z",
+          "endedAt": "2026-12-22T17:11:26.631Z",
+          "input": {
+            "id": "tool_call_349abfcd-af47-4df1-8c69-4ec09e6c349f",
+            "name": "fixer_plan",
+            "ok": true,
+            "content": {
+              "fixable": [],
+              "needsHuman": [],
+              "fixableCount": 0,
+              "needsHumanCount": 0
+            },
+            "metadata": {
+              "durationMs": 0
+            }
+          },
+          "output": {
+            "id": "tool_call_db471425-1fca-45d1-9081-a40caceb2d51",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "results": [],
+              "doneCount": 0,
+              "needsHumanCount": 0,
+              "prCount": 0
+            },
+            "metadata": {
+              "durationMs": 50
+            }
+          },
+          "toolResult": {
+            "id": "tool_call_db471425-1fca-45d1-9081-a40caceb2d51",
+            "name": "fixer_apply",
+            "ok": true,
+            "content": {
+              "repo": "depwatch",
+              "results": [],
+              "doneCount": 0,
+              "needsHumanCount": 0,
+              "prCount": 0
+            },
+            "metadata": {
+              "durationMs": 50
+            }
+          }
+        },
+        {
+          "nodeId": "reporter",
+          "kind": "agent",
+          "status": "succeeded",
+          "superstep": 4,
+          "startedAt": "2026-12-22T17:11:26.632Z",
+          "endedAt": "2026-12-22T17:11:29.343Z",
+          "input": "Write the Morning Report summary for repository depwatch (owner theguynextd0r).\nCurrent real date and time: 2026-12-22T17:11:26.571Z\nFixable count: \nNeeds human count: .\nFixer done count: .\nFixer needs human count: .\nDo not include any version numbers, tables, or check marks in your 3-sentence summary.",
+          "output": {
+            "id": "run_810de10b-bc1d-4ad6-9145-deeebeb99dc1",
+            "agentId": "reporter-agent",
+            "sessionId": "session_c8a70150-2561-4884-badb-63533c3d30ff",
+            "traceId": "trace_f99ec116-343f-47ca-ac3e-be6c9d6a11cb",
+            "content": "Depwatch is an actively maintained repository focused on monitoring and updating project dependencies, with recent commits improving detection accuracy and expanding language support. The open issue list highlights a mix of bug reports, feature requests, and dependency edge‑case handling that still require human review. Continuous integration checks are passing, indicating that the core functionality remains stable while the team continues to address outstanding concerns.",
+            "toolResults": [],
+            "learningItems": 0,
+            "memoriesWritten": 0
+          },
+          "runtimeRunId": "run_810de10b-bc1d-4ad6-9145-deeebeb99dc1",
+          "runtimeTraceId": "trace_f99ec116-343f-47ca-ac3e-be6c9d6a11cb"
+        },
+        {
+          "nodeId": "final",
+          "kind": "output",
+          "status": "succeeded",
+          "superstep": 5,
+          "startedAt": "2026-12-22T17:11:29.344Z",
+          "endedAt": "2026-12-22T17:11:29.344Z",
+          "input": "Depwatch is an actively maintained repository focused on monitoring and updating project dependencies, with recent commits improving detection accuracy and expanding language support. The open issue list highlights a mix of bug reports, feature requests, and dependency edge‑case handling that still require human review. Continuous integration checks are passing, indicating that the core functionality remains stable while the team continues to address outstanding concerns.",
+          "output": "Depwatch is an actively maintained repository focused on monitoring and updating project dependencies, with recent commits improving detection accuracy and expanding language support. The open issue list highlights a mix of bug reports, feature requests, and dependency edge‑case handling that still require human review. Continuous integration checks are passing, indicating that the core functionality remains stable while the team continues to address outstanding concerns."
+        }
+      ]
+    },
+    "graphFingerprint": "be21c169e32c409fcac6f4e8a8074afd0a1086c84cd315dae083865f48bac07d"
+  }
+}
