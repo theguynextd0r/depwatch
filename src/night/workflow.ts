@@ -24,15 +24,14 @@ export function createNightWorkflow(model: any) {
       agentStep("reporter", {
         id: "reporter-agent",
         name: "Morning Report Writer",
-        instructions: "Write 3 plain sentences using only these numbers, never contradict them.",
+        instructions: "Write 2 plain sentences, NO numbers at all, say which packages need a human and why, using the reasons given.",
         model: model.id,
         tools: []
       }, {
         input:
-          "Vulnerable packages: {{nodes.scout_scan.content.findingsCount || nodes.scout_scan.content.findings?.length || 0}}\n" +
-          "Draft PRs open (tested + SonarQube-checked): {{nodes.fixer_apply.content.openPrCount}}\n" +
-          "Need a human: {{nodes.fixer_apply.content.totalNeedsHuman}}\n" +
-          "Run time: {{input.now}}"
+          "Fixable: {{nodes.fixer_plan.content.fixable}}\n" +
+          "Needs human: {{nodes.fixer_plan.content.needsHuman}}\n" +
+          "Fixer results: {{nodes.fixer_apply.content.results}}"
       }),
       outputStep("final", { inputFrom: "nodes.reporter.content" })
     ]

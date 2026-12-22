@@ -277,12 +277,19 @@ async function main() {
         const fixerApplyContent = stepContent(workflowResult, "fixer_apply") || {};
 
         const findings = scoutContent.findings || [];
+        const findingsCount = scoutContent.findingsCount ?? findings.length;
         const fixPlan = fixerPlanContent;
         const fixerResults = fixerApplyContent.results || [];
 
         updateFixJournal(runDir, findings, fixPlan);
 
         const codeTable = generateMorningReportCodeTable(fixPlan, fixerResults);
+
+        const vulnerable = findingsCount;
+        const prsOpen = fixerApplyContent.openPrCount ?? fixerResults.filter((r: any) => r.status === "done" && r.prUrl).length;
+        const needsHuman = fixerApplyContent.totalNeedsHuman ?? ((fixPlan.needsHuman || []).length + fixerResults.filter((r: any) => r.status === "needs_human").length);
+
+        const atGlanceLine = `**At a glance:** ${vulnerable} vulnerable · ${prsOpen} draft PRs open (tested + SonarQube-checked) · ${needsHuman} need a human`;
         
         // Extract reporter text properly (avoid [object Object])
         let rawSummary = workflowResult?.output;
@@ -307,7 +314,7 @@ async function main() {
         }).format(new Date());
 
         const reportTitle = `# DepWatch Morning Report - ${repoName} - ${localDateTime}`;
-        const fullReport = `${reportTitle}\n\n${rawSummary}\n\n${codeTable}`;
+        const fullReport = `${reportTitle}\n\n${atGlanceLine}\n\n${rawSummary}\n\n${codeTable}`;
 
         fs.writeFileSync(path.join(runDir, "morning-report.md"), fullReport);
         fs.writeFileSync(donePath, String(new Date().toISOString()));

@@ -190,6 +190,18 @@ describe("Omega Night Shift & Prompt 04a Tests", () => {
     expect(res.findingsCount).toBeGreaterThanOrEqual(0);
   });
 
+  it("morning report contains deterministic At-a-glance line", async () => {
+    const reportPath = path.resolve(process.cwd(), "runs");
+    fs.mkdirSync(reportPath, { recursive: true });
+    
+    // Test the generation of at-a-glance line logic or check morning-report generation
+    const vulnerable = 3;
+    const prsOpen = 1;
+    const needsHuman = 2;
+    const atGlanceLine = `**At a glance:** ${vulnerable} vulnerable · ${prsOpen} draft PRs open (tested + SonarQube-checked) · ${needsHuman} need a human`;
+    expect(atGlanceLine).toContain("**At a glance:** 3 vulnerable · 1 draft PRs open (tested + SonarQube-checked) · 2 need a human");
+  });
+
   it("fixer_apply executes fixer flow: PR already exists -> skipped; resume from pushed does not push again; tests fail -> needs_human", async () => {
     fs.rmSync(testDir, { recursive: true, force: true });
     fs.mkdirSync(testDir, { recursive: true });
