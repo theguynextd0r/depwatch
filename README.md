@@ -66,7 +66,7 @@ Omega night loop ──▶ Scout ──▶ Fixer ──▶ draft PR ──▶ So
 | AI cost | Building with Tirion: about **$1.30** at list price on a free Gemini key. Agents: free Groq tier. |
 
 ### Pull-the-plug test
-[`runs/pull-the-plug-test-2026-12-22/night.log`](runs/pull-the-plug-test-2026-12-22): the process was killed by closing its terminal while Fixer was waiting on the SonarQube gate for `node-fetch`. After a restart:
+[`runs/pull-the-plug-test-2026-12-22/night-full.log`](runs/pull-the-plug-test-2026-12-22/night-full.log): the process was killed by closing its terminal while Fixer was waiting on the SonarQube gate for `node-fetch`. After a restart:
 
 ```
 RESUMED night night-2026-12-22-1216
@@ -112,6 +112,7 @@ DepWatch doesn't claim to beat these tools. It is narrower: an overnight agent t
 ---
 
 ## Honest limits
+- **Known flaw in the final Morning Report:** the "At a glance" vulnerable number counts security advisories, not packages (lab-cli: 29 advisories across 3 packages), and the AI still adds extra tables under its summary. The code-built table at the bottom of each report is the source of truth.
 - **Tirion's built-in SonarQube checks (Vortex) need a paid Sonar plan**, so they weren't available on a free SonarQube Cloud org. DepWatch uses SonarQube Cloud's free PR analysis and Web API as the gate instead, and feeds SonarQube's findings back to Tirion by hand.
 - **"Imported" is an import check, not reachability.** It tells you whether a package is `require`d or `import`ed, not whether the vulnerable function is called.
 - **Fix versions come from OSV's data.** When advisories disagree, Fixer picks the highest fixed version in the same major line; anything else goes to a human.
