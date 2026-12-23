@@ -4,7 +4,7 @@
 >
 > Most teams still find out about vulnerable dependencies the same way: a wall of alerts nobody has time to read. DepWatch works through that list overnight. By morning there are tested, SonarQube-checked draft PRs, plus an honest list of what still needs a human, and why.
 
-🎬 **Demo video (under 3 min):** VIDEO_LINK
+🎬 **Demo video (under 3 min):** https://youtu.be/c_K3SnHazus
 
 📊 **Morning Report page:** https://claude.ai/artifact/WjEe3MKyoELVn1CftJxWbV
 
@@ -132,7 +132,7 @@ DepWatch doesn't claim to beat these tools. It is narrower: an overnight agent t
 | **Use of Omega (25)** | `defineWorkflow` with tool and agent steps ([`src/night/workflow.ts`](src/night/workflow.ts)). Checkpoint after every superstep and `runner.resume` ([`src/cli/night.ts`](src/cli/night.ts)). Pull-the-plug log ([`runs/pull-the-plug-test-2026-12-22`](runs/pull-the-plug-test-2026-12-22)). |
 | **Tools working together (20)** | Diagram above. Omega runs Fixer → Fixer opens a PR → SonarQube gates it → Fixer reads the gate → red goes to a human. Tirion built it, and SonarQube's findings went back to Tirion. |
 | **Would a real team leave it running? (20)** | Draft PRs only, owner allow-list, `--ignore-scripts`, `execFile`, token redaction, respects human-closed PRs, no duplicate PRs, 6 hours unattended through a laptop sleep. Morning Report: [`runs/final-morning-report-2026-12-22`](runs/final-morning-report-2026-12-22). |
-| **Demo video (10)** | VIDEO_LINK (under 3 minutes): Tirion building → agents at work → pull the plug → resume. |
+| **Demo video (10)** | https://youtu.be/c_K3SnHazus (under 3 minutes): Tirion building → agents at work → pull the plug → resume. |
 
 ---
 
