@@ -209,43 +209,10 @@ export function createNightTools(runDir: string, logNight?: (msg: string) => voi
         return { stdout: res.stdout, stderr: res.stderr };
       }
 
-      async function getDefaultBranch(repoDir: string, isTestEnv: boolean): Promise<string> {
-  let defaultBranch = "master";
-  if (!isTestEnv) {
-    try {
-      const { stdout } = await execFileAsync("git", ["-C", repoDir, "symbolic-ref", "--short", "refs/remotes/origin/HEAD"], { timeout: 10000 });
-      const ref = stdout.trim();
-      if (ref.startsWith("origin/")) {
-        defaultBranch = ref.replace("origin/", "");
-      }
-    } catch {
-      try {
-        const { stdout } = await execFileAsync("git", ["-C", repoDir, "branch", "--show-current"], { timeout: 10000 });
-        if (stdout.trim()) defaultBranch = stdout.trim();
-      } catch {}
-    }
-  }
-  return defaultBranch;
-}
-
       const isTestEnv = process.env.NODE_ENV === "test" || process.env.TEST_FAST_CLOCK === "true" || (globalThis as any)._mockExec;
 
       // Determine default branch
-      let defaultBranch = "master";
-      if (!isTestEnv) {
-        try {
-          const { stdout } = await runCmd("git", ["-C", repoDir, "symbolic-ref", "--short", "refs/remotes/origin/HEAD"], repoDir, 10000);
-          const ref = stdout.trim();
-          if (ref.startsWith("origin/")) {
-            defaultBranch = ref.replace("origin/", "");
-          }
-        } catch {
-          try {
-            const { stdout } = await runCmd("git", ["-C", repoDir, "branch", "--show-current"], repoDir, 10000);
-            if (stdout.trim()) defaultBranch = stdout.trim();
-          } catch {}
-        }
-      }
+      const defaultBranch = await getDefaultBranch(repoDir, isTestEnv);
 
       for (const item of fixable || []) {
         const pkg = item.packageName;
